@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family D — Ownership (6 cards)</title>
+<style>
+  :root{ --ink:#001B49; --ink-soft:#43536e; --paper:#fff; --line:#dfe3ea;
+         --fam:#7A5AA6; --fam-tint:#F1EBF7; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef0f3;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:40px 24px 64px;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 6px;}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:820px;line-height:1.55;margin:0 0 26px;}
+  .pairlabel{width:100%;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:14px 0 2px;}
+  .pair{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:30px;align-items:flex-start;}
+  .card{width:355px;min-height:545px;background:var(--paper);border-radius:16px;box-shadow:0 6px 22px rgba(0,20,60,.13);overflow:hidden;display:flex;flex-direction:column;border:1px solid #e4e7ec;position:relative;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--fam);}
+  .pad{padding:20px 22px 16px;display:flex;flex-direction:column;height:100%;flex:1;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;}
+  .fam{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--fam);text-transform:uppercase;}
+  .glyph{width:21px;height:21px;flex:none;}
+  .typepill{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#fff;background:var(--fam);border-radius:5px;padding:3px 8px;}
+  .tagrow{margin-top:8px;display:flex;justify-content:flex-end;}
+  .tag{font-size:10.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:14px;padding:3px 9px;}
+  .motif{display:flex;align-items:center;justify-content:center;margin:14px 0 4px;}
+  .badge{width:66px;height:66px;border-radius:50%;background:var(--fam-tint);display:flex;align-items:center;justify-content:center;border:1px solid #ddccec;}
+  .badge svg{width:33px;height:33px;}
+  .kicker{font-style:italic;color:var(--ink-soft);font-size:13px;margin:6px 0 2px;}
+  .title{font-family:Georgia,serif;font-size:24px;line-height:1.12;margin:2px 0 10px;color:var(--ink);}
+  .hook{font-weight:700;font-size:14px;line-height:1.4;margin:0 0 9px;}
+  .research{font-size:12px;line-height:1.46;color:#2c3a52;margin:0;}
+  .flip{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);}
+  .flip .arrow{font-style:italic;color:var(--fam);font-weight:600;}
+  .backhead{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--fam);text-transform:uppercase;margin-top:4px;}
+  .backtitle{font-family:Georgia,serif;font-size:18px;color:var(--ink);margin:3px 0 12px;}
+  .instrument{background:var(--fam-tint);border:1px solid #ddccec;border-radius:11px;padding:14px;margin-bottom:13px;}
+  .inst-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--fam);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+  .beats{display:flex;flex-direction:column;gap:9px;margin-bottom:10px;}
+  .beat{display:flex;gap:9px;font-size:12px;line-height:1.42;}
+  .beat .bi{flex:none;width:18px;height:18px;margin-top:1px;color:var(--fam);}
+  .beat b{color:var(--ink);}
+  .rail{margin-top:auto;border-top:1px solid var(--line);padding-top:9px;font-size:10px;color:#7c879a;line-height:1.4;}
+  .rail .src{margin-bottom:4px;} .rail .lim{color:var(--ink-soft);}
+  .rail .next{color:var(--fam);font-style:italic;font-weight:600;margin-top:4px;display:block;}
+  .askline{font-size:12px;font-weight:600;color:var(--ink);margin-top:11px;text-align:center;font-style:italic;}
+  .yourturn{font-size:12px;color:var(--ink);} .yourturn b{color:var(--fam);}
+  .stepscol{display:flex;flex-direction:column;gap:6px;}
+  .scard{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #ddccec;border-radius:8px;padding:8px 10px;font-size:11.6px;}
+  .scard.hi{border-color:var(--fam);border-width:1.6px;}
+  .sn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--fam);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .lbl{flex:none;width:74px;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--fam);text-transform:uppercase;padding-top:1px;}
+  .scard b{color:var(--ink);}
+  .callout{font-size:11px;color:#5a417a;background:#fff;border:1px dashed #c5aee0;border-radius:8px;padding:7px 10px;margin-top:9px;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+  .chip{font-size:11px;padding:4px 9px;border-radius:12px;background:#fff;border:1px solid #d6c4ea;color:var(--ink);}
+  /* matrix 2x2 */
+  .matrix{display:grid;grid-template-columns:54px 1fr 1fr;grid-template-rows:auto auto auto;gap:5px;font-size:10.5px;}
+  .mcell{background:#fff;border:1px solid #ddccec;border-radius:7px;padding:8px 7px;min-height:46px;}
+  .mcell.sunset{border-color:var(--fam);border-width:2px;background:#f3eef9;font-weight:600;color:var(--fam);}
+  .maxis{display:flex;align-items:center;justify-content:center;color:#8b7aa3;font-weight:700;font-size:9.5px;text-align:center;}
+  /* lane */
+  .lane{border-radius:9px;overflow:hidden;border:1px solid #ddccec;}
+  .rail-row{background:var(--fam);color:#fff;font-size:10px;font-weight:700;letter-spacing:.4px;padding:6px 11px;text-transform:uppercase;}
+  .open{background:#fff;padding:13px 11px;font-size:11.6px;color:var(--ink);text-align:center;}
+  .open b{color:var(--fam);}
+  /* hub vs network */
+  .hubnet svg{width:100%;height:84px;display:block;}
+  @media print{body{background:#fff;padding:0;}.card{box-shadow:none;page-break-inside:avoid;}}
+
+/* ===== PRINT-READY: open in Chrome, Cmd/Ctrl+P, Save as PDF, turn ON Background graphics ===== */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  @page{size:3.7in 6.3in;margin:0;}
+  html,body{background:#fff!important;padding:0!important;margin:0!important;}
+  .wrap{max-width:none!important;margin:0!important;padding:0!important;}
+  .wrap>h1,.sub,.legend,.pairlabel,.note{display:none!important;}
+  .pair{display:block!important;gap:0!important;margin:0!important;}
+  .card{width:3.7in!important;min-height:0!important;height:auto!important;margin:0 auto!important;
+        border:none!important;border-radius:0!important;box-shadow:none!important;
+        page-break-after:always!important;break-inside:avoid!important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Family D — Ownership</h1>
+  <p class="sub">Hand over real work, and protect the people doing it. Six cards — the new <b>Autonomy Needs Guardrails</b> sits between the crafting concept and the act of handing over a decision. Research leads; distributed leadership and self-determination theory form the backbone; the Leader in Me line rides the bottom rail.</p>
+
+  <!-- ===================================================== D1 -->
+  <div class="pairlabel">D1 — Concept · back = three ways teachers craft + your lever</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 4 0v3"/><path d="M9 11V6.5a2 2 0 0 1 4 0V11"/><path d="M13 11V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.2-2.4a1.7 1.7 0 0 1 3-1.6L5 14"/></svg> Ownership</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M14.5 3.5l6 6-7 7H7v-6z"/></svg></span></div>
+      <div class="kicker">People give more to work they have shaped</div>
+      <div class="title">Shape the Work to the Person</div>
+      <div class="hook">A teacher does their best work when some of the role bends toward what they're good at and care about. A little room to shape the job keeps good people engaged in it.</div>
+      <div class="research">Wrzesniewski and Dutton named what good people already do: they reshape their jobs — adjusting which tasks they lean into, which relationships they build, how they understand the point of the work. A longitudinal review found teachers who get to shape their roles stay more engaged over time, with the steadiest gains from one thing a principal controls: giving real autonomy, variety, and room to grow. The effect is modest and dependable.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 4 0v3"/><path d="M9 11V6.5a2 2 0 0 1 4 0V11"/><path d="M13 11V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.2-2.4a1.7 1.7 0 0 1 3-1.6L5 14"/></svg> Ownership · Concept</div>
+      <div class="backtitle">Three ways a teacher reshapes the job</div>
+      <div class="instrument">
+        <div class="inst-label">▣ Open the door to each</div>
+        <div class="stepscol">
+          <div class="scard"><span class="lbl">Tasks</span><div>tilt the mix toward what energizes them</div></div>
+          <div class="scard"><span class="lbl">People</span><div>build the collegial relationships that make it meaningful</div></div>
+          <div class="scard"><span class="lbl">Purpose</span><div>reframe the job — a year of lessons as the shaping of a reader</div></div>
+        </div>
+        <div class="callout">Your strongest lever: <b>add</b> real autonomy, variety, growth. Trimming load earns goodwill but is a separate kindness.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> In a goal-setting talk, ask what part of the role gives a teacher energy and whether the year can tilt toward it — a committee they choose, a stretch project that fits, a pairing that clicks.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Name the part of the principalship that still lights you up and protect a sliver of the week for it. A leader who shapes their own role models that it's allowed.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Wrzesniewski &amp; Dutton (2001), <i>Crafting a job. Academy of Management Review, 26(2)</i>; engagement effect in Frederick &amp; VanderWeele (2020), d=0.37.</div><div class="lim">◆ Leader in Me: Habit 3; Leadership Roles; Empower Learners</div><span class="next">Try next → Autonomy Needs Guardrails</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== D6 (NEW) -->
+  <div class="pairlabel">D6 <span style="color:#2a7d4f">(new)</span> — Concept · back = the guardrailed lane</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 4 0v3"/><path d="M9 11V6.5a2 2 0 0 1 4 0V11"/><path d="M13 11V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.2-2.4a1.7 1.7 0 0 1 3-1.6L5 14"/></svg> Ownership</div><span class="typepill">CONCEPT</span></div>
+      <div class="tagrow"><span class="tag">◇ a lens you carry into any handoff</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18M19 3v18"/><path d="M12 7v3M12 14v3"/><path d="M9 12h6"/></svg></span></div>
+      <div class="kicker">Why “just delegate” backfires</div>
+      <div class="title">Autonomy Needs Guardrails</div>
+      <div class="hook">People give more to work that is theirs — but turn them loose with no edges and the freedom curdles into anxiety. Real autonomy comes with clear guardrails, not the absence of them.</div>
+      <div class="research">Self-determination theory draws a line most leaders miss: between <i>structure</i> and <i>control</i>. Structure — clear goals, boundaries, feedback — is autonomy-supportive; it marks the edges of the field so people can play freely inside them. Control — pressure, monitoring, strings — undercuts autonomy and the motivation that rides with it. The finding that matters: people are most engaged with both high autonomy <i>and</i> high structure. “Just delegate” with no guardrails isn't generous; it's abandonment.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18M19 3v18"/><path d="M12 7v3M12 14v3"/><path d="M9 12h6"/></svg> Ownership · Concept</div>
+      <div class="backtitle">Set the rails, then let them drive</div>
+      <div class="instrument">
+        <div class="inst-label">▤ The guardrailed lane</div>
+        <div class="lane">
+          <div class="rail-row">Rail · what's fixed (non-negotiable)</div>
+          <div class="open">the open road — <b>theirs to drive</b><br><span style="color:#8b7aa3;font-size:10.5px">how they get there is up to them</span></div>
+          <div class="rail-row">Rail · what success looks like</div>
+        </div>
+        <div class="callout">No rails → anxiety &amp; drift. Rails too tight → micromanaged. The right width → ownership.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Set the guardrails first — what's fixed, what's open, what success looks like — then truly let go inside them. The edges are what make the freedom usable.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>The line to hold.</b> A guardrail <i>informs</i>; a string <i>pressures</i>. If your “structure” is really a way to monitor and correct, it's control — and it will cost you the motivation you were after.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Deci, Olafsen &amp; Ryan (2017), <i>Self-Determination Theory in Work Organizations. Annual Review of Org. Psychology, 4.</i></div><div class="lim">◆ Leader in Me: Share Leadership; Habit 3, Put First Things First®</div><span class="next">Try next → Hand Over a Real Decision</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== D2 -->
+  <div class="pairlabel">D2 — Practice · back = the real-decision handover</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 4 0v3"/><path d="M9 11V6.5a2 2 0 0 1 4 0V11"/><path d="M13 11V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.2-2.4a1.7 1.7 0 0 1 3-1.6L5 14"/></svg> Ownership</div><span class="typepill">PRACTICE</span></div>
+      <div class="tagrow"><span class="tag">↻ grow ownership, one real call at a time</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l4-1 8-3a1.5 1.5 0 0 1 1 2.8L11 13"/><path d="M4 12v4l8 3 8-4v-4"/><path d="M12 13v6"/></svg></span></div>
+      <div class="kicker">Ownership grows when the decision is genuinely theirs</div>
+      <div class="title">Hand Over a Real Decision</div>
+      <div class="hook">People own what they help decide. The fastest way to grow ownership is to hand a real decision to the people closest to the work — and then live with their answer.</div>
+      <div class="research">When people act from their own choice rather than under direction, they bring more energy, persistence, and care. Decades of research on sustained motivation point to autonomy as one of its deepest roots. A staff handed real decisions — the kind with genuine stakes — comes to own outcomes in a way no directive can manufacture. The catch: the decision has to be real. People can tell the difference between being trusted and being managed.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the practices →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 4 0v3"/><path d="M9 11V6.5a2 2 0 0 1 4 0V11"/><path d="M13 11V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.2-2.4a1.7 1.7 0 0 1 3-1.6L5 14"/></svg> Ownership · Practice</div>
+      <div class="backtitle">Hand it over for real</div>
+      <div class="instrument">
+        <div class="inst-label">⇲ The handover</div>
+        <div class="stepscol">
+          <div class="scard"><span class="sn">1</span><div>Pick a decision that genuinely matters and is genuinely theirs — a schedule, a slice of budget, how a team tackles a problem.</div></div>
+          <div class="scard"><span class="sn">2</span><div>Name the boundaries up front: what's fixed, what's open, what you need from the outcome.</div></div>
+          <div class="scard"><span class="sn">3</span><div>Hand it over and step back. Resist steering toward the answer you already had.</div></div>
+          <div class="scard hi"><span class="sn">4</span><div>Live with what they decide, short of a genuine problem. Override once for a small reason and the ownership drains away.</div></div>
+        </div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Start where you can truly accept a range of answers. Build the muscle on smaller calls before handing over the ones that feel risky to release.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Notice the urge to take a decision back the moment it drifts from your preference. A good-enough answer that is theirs grows more than a perfect one that is yours.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Ryan &amp; Deci (2000), <i>Self-determination theory and intrinsic motivation. American Psychologist, 55(1).</i></div><div class="lim">◆ Leader in Me: Share Leadership; Leadership Roles</div><span class="next">Try next → Subtract Before You Add</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== D3 -->
+  <div class="pairlabel">D3 — Tool · back = the impact × cost plot</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 4 0v3"/><path d="M9 11V6.5a2 2 0 0 1 4 0V11"/><path d="M13 11V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.2-2.4a1.7 1.7 0 0 1 3-1.6L5 14"/></svg> Ownership</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⌖ before you commit to any new initiative</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span></div>
+      <div class="kicker">Use it before you commit to any new initiative</div>
+      <div class="title">Subtract Before You Add</div>
+      <div class="hook">Every new initiative competes for hours a staff has already spent. Before you add the next good thing, name what comes off the plate.</div>
+      <div class="research">A study of K-12 educators found what wears teachers down is rarely the content of an initiative — it's how the rollout lands on top of everything already there, until demand outruns the energy to meet it. Teachers carried more of that fatigue than their leaders did. A separate body of school research found the strongest buffers are trust in the principal, clear communication, and early involvement. Naming a subtraction before each addition is the practical form of all three.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 4 0v3"/><path d="M9 11V6.5a2 2 0 0 1 4 0V11"/><path d="M13 11V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.2-2.4a1.7 1.7 0 0 1 3-1.6L5 14"/></svg> Ownership · Tool</div>
+      <div class="backtitle">Plot it. Sunset the bottom-left.</div>
+      <div class="instrument">
+        <div class="inst-label">▦ Help to students × cost to teachers</div>
+        <div class="matrix">
+          <div class="maxis" style="writing-mode:vertical-rl;transform:rotate(180deg)">cost ↑</div>
+          <div class="mcell sunset">low help · high cost → <b>sunset</b></div>
+          <div class="mcell">high help · high cost → trim or fund</div>
+          <div class="maxis"></div>
+          <div class="mcell">low help · low cost → ignore</div>
+          <div class="mcell">high help · low cost → keep</div>
+          <div class="maxis"></div>
+          <div class="maxis">help to students →</div>
+          <div class="maxis"></div>
+        </div>
+        <div class="askline">“We are not doing X this year so we can do Y well.”</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Have a few teachers score it on their own and compare. Being involved in the call is itself one of the strongest things that lowers the fatigue.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>The rule for adding.</b> A new initiative replaces something, or you make the case there's real room. The standing question: “what comes off the plate?”</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Wildoner (2025), <i>Initiative fatigue</i> [diss.]; reducers from Deschenes (2019): trust in principal r=−.48, participation r=−.42.</div><div class="lim">◆ Leader in Me: Habit 3; 4DX®, Discipline 1 — Focus on the Wildly Important</div><span class="next">Try next → Focus Is What Moves Goals</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== D4 -->
+  <div class="pairlabel">D4 — Concept · back = bottleneck → distributed</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 4 0v3"/><path d="M9 11V6.5a2 2 0 0 1 4 0V11"/><path d="M13 11V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.2-2.4a1.7 1.7 0 0 1 3-1.6L5 14"/></svg> Ownership</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><circle cx="12" cy="14" r="2.4"/><path d="M12 7.4v4.2M10 12.8 6.6 16M14 12.8 17.4 16"/></svg></span></div>
+      <div class="kicker">Why giving influence away grows your own</div>
+      <div class="title">Share the Real Leadership</div>
+      <div class="hook">When every decision routes through you, the building moves at the speed of one tired person. The way out runs deeper than delegating tasks — it means spreading the leadership itself.</div>
+      <div class="research">Leithwood and Mascall studied 90 schools and 2,570 teachers to see what separated improving schools from stalled ones. The better ones spread leadership influence widely — to teams, teachers, even students and families — while the principal still held real authority. Their line: influence in a school behaves like an infinite resource; the more those in formal roles give away, the more they end up with. The bottleneck is a structure to redesign, not a workload to outwork.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 4 0v3"/><path d="M9 11V6.5a2 2 0 0 1 4 0V11"/><path d="M13 11V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.2-2.4a1.7 1.7 0 0 1 3-1.6L5 14"/></svg> Ownership · Concept</div>
+      <div class="backtitle">Redesign where the work sits</div>
+      <div class="instrument hubnet">
+        <div class="inst-label">⊕ From bottleneck to distributed</div>
+        <svg viewBox="0 0 280 84">
+          <text x="48" y="12" font-size="9.5" fill="#8b7aa3" text-anchor="middle">everything through you</text>
+          <circle cx="48" cy="46" r="9" fill="var(--fam)"/>
+          <g stroke="#c5aee0" stroke-width="1.6"><line x1="48" y1="46" x2="20" y2="28"/><line x1="48" y1="46" x2="76" y2="28"/><line x1="48" y1="46" x2="18" y2="60"/><line x1="48" y1="46" x2="78" y2="62"/><line x1="48" y1="46" x2="48" y2="74"/></g>
+          <circle cx="20" cy="28" r="4" fill="#c5aee0"/><circle cx="76" cy="28" r="4" fill="#c5aee0"/><circle cx="18" cy="60" r="4" fill="#c5aee0"/><circle cx="78" cy="62" r="4" fill="#c5aee0"/><circle cx="48" cy="74" r="4" fill="#c5aee0"/>
+          <text x="140" y="50" font-size="20" fill="var(--fam)" text-anchor="middle">→</text>
+          <text x="226" y="12" font-size="9.5" fill="var(--fam)" text-anchor="middle">influence spread</text>
+          <g stroke="var(--fam)" stroke-width="1.4"><line x1="200" y1="30" x2="252" y2="30"/><line x1="200" y1="30" x2="210" y2="62"/><line x1="252" y1="30" x2="244" y2="62"/><line x1="210" y1="62" x2="244" y2="62"/><line x1="200" y1="30" x2="244" y2="62"/></g>
+          <circle cx="200" cy="30" r="6" fill="var(--fam)"/><circle cx="252" cy="30" r="5" fill="var(--fam)"/><circle cx="210" cy="62" r="5" fill="var(--fam)"/><circle cx="244" cy="62" r="5" fill="var(--fam)"/>
+        </svg>
+        <div class="callout">Write down who owns what — real authority, no required sign-off.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Pick categories of decision a team or teacher leader owns outright. Then hold the hardest discipline: when it's theirs, you advise if asked and you do not override. Override once and it collapses.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Track where decisions land for one week. If most route through you, the bottleneck is structural — redesign where the work sits. Expect it to build over a couple of years.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Leithwood &amp; Mascall (2008), <i>Collective leadership effects on student achievement. EAQ, 44(4)</i> (90 schools, 2,570 teachers; effect runs through capacity).</div><div class="lim">◆ Leader in Me: Share Leadership; the Lighthouse Team; Leadership Roles</div><span class="next">Try next → Hand Over a Real Decision</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== D5 -->
+  <div class="pairlabel">D5 — Practice · back = the coaching, protected</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 4 0v3"/><path d="M9 11V6.5a2 2 0 0 1 4 0V11"/><path d="M13 11V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.2-2.4a1.7 1.7 0 0 1 3-1.6L5 14"/></svg> Ownership</div><span class="typepill">PRACTICE</span></div>
+      <div class="tagrow"><span class="tag">↻ how a teacher improves without bracing</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V5z"/><circle cx="12" cy="10" r="1.8"/><path d="M9 15a3 3 0 0 1 6 0"/></svg></span></div>
+      <div class="kicker">How a teacher improves without bracing against you</div>
+      <div class="title">Protect the Coaching</div>
+      <div class="hook">When a teacher struggles, the instinct is to coach them yourself. But the person who evaluates them cannot easily develop them — every suggestion is heard as a verdict. The stronger practice is to protect a coach who is not you.</div>
+      <div class="research">Kraft, Blazar, and Hogan gathered 60 studies, most randomized, on instructional coaching. The effect on teaching practice was large for this field — and showed up only when coaching was content-specific and developmental rather than evaluative. The principal is rarely the right coach, because judging and developing pull against each other. What you can do, and what the evidence supports, is build and shield the coaching.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the practices →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 4 0v3"/><path d="M9 11V6.5a2 2 0 0 1 4 0V11"/><path d="M13 11V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.2-2.4a1.7 1.7 0 0 1 3-1.6L5 14"/></svg> Ownership · Practice</div>
+      <div class="backtitle">Shield it, sharpen it, keep it deep</div>
+      <div class="instrument">
+        <div class="inst-label">⛉ The non-negotiables</div>
+        <div class="stepscol">
+          <div class="scard hi"><span class="lbl">Separate</span><div>the coach is not the evaluator — what's said in coaching does not travel to the rating. The one condition the research insists on.</div></div>
+          <div class="scard"><span class="lbl">Specific</span><div>tie it to a subject — literacy coach for literacy. General coaching didn't move outcomes.</div></div>
+          <div class="scard"><span class="lbl">Cycle</span><div>observe one focus → specific feedback → teacher sets one goal → practice → repeat.</div></div>
+          <div class="scard"><span class="lbl">Depth</span><div>one excellent coach with 8 teachers beats a shallow corps touching 40. Effects halve at scale.</div></div>
+        </div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Frame coaching as a resource every strong teacher uses, not a remedy for the weak. When the best teachers are visibly coached, a struggling one stops reading support as accusation.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Kraft, Blazar &amp; Hogan (2018), <i>The effect of teacher coaching. Review of Educational Research, 88(4)</i> — instruction d=0.49; content-specific only; halves at scale.</div><div class="lim">◆ Leader in Me: Empowering Instruction; New &amp; Ongoing Staff Learning; Habit 5</div><span class="next">Try next → Name What You Noticed</span></div>
+    </div></div>
+  </div>
+
+</div>
+</body>
+</html>

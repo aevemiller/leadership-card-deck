@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family F — Collaboration &amp; Conflict (7 cards)</title>
+<style>
+  :root{ --ink:#001B49; --ink-soft:#43536e; --paper:#fff; --line:#dfe3ea;
+         --fam:#2D6CB5; --fam-tint:#E7F0FA; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef0f3;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:40px 24px 64px;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 6px;}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:820px;line-height:1.55;margin:0 0 26px;}
+  .pairlabel{width:100%;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:14px 0 2px;}
+  .pair{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:30px;align-items:flex-start;}
+  .card{width:355px;min-height:545px;background:var(--paper);border-radius:16px;box-shadow:0 6px 22px rgba(0,20,60,.13);overflow:hidden;display:flex;flex-direction:column;border:1px solid #e4e7ec;position:relative;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--fam);}
+  .pad{padding:20px 22px 16px;display:flex;flex-direction:column;height:100%;flex:1;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;}
+  .fam{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--fam);text-transform:uppercase;}
+  .glyph{width:21px;height:21px;flex:none;}
+  .typepill{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#fff;background:var(--fam);border-radius:5px;padding:3px 8px;}
+  .tagrow{margin-top:8px;display:flex;justify-content:flex-end;}
+  .tag{font-size:10.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:14px;padding:3px 9px;}
+  .motif{display:flex;align-items:center;justify-content:center;margin:14px 0 4px;}
+  .badge{width:66px;height:66px;border-radius:50%;background:var(--fam-tint);display:flex;align-items:center;justify-content:center;border:1px solid #c8ddf2;}
+  .badge svg{width:33px;height:33px;}
+  .kicker{font-style:italic;color:var(--ink-soft);font-size:13px;margin:6px 0 2px;}
+  .title{font-family:Georgia,serif;font-size:24px;line-height:1.12;margin:2px 0 10px;color:var(--ink);}
+  .hook{font-weight:700;font-size:14px;line-height:1.4;margin:0 0 9px;}
+  .research{font-size:12px;line-height:1.46;color:#2c3a52;margin:0;}
+  .flip{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);}
+  .flip .arrow{font-style:italic;color:var(--fam);font-weight:600;}
+  .backhead{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--fam);text-transform:uppercase;margin-top:4px;}
+  .backtitle{font-family:Georgia,serif;font-size:18px;color:var(--ink);margin:3px 0 12px;}
+  .instrument{background:var(--fam-tint);border:1px solid #c8ddf2;border-radius:11px;padding:14px;margin-bottom:13px;}
+  .inst-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--fam);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+  .beats{display:flex;flex-direction:column;gap:9px;margin-bottom:10px;}
+  .beat{display:flex;gap:9px;font-size:12px;line-height:1.42;}
+  .beat .bi{flex:none;width:18px;height:18px;margin-top:1px;color:var(--fam);}
+  .beat b{color:var(--ink);}
+  .rail{margin-top:auto;border-top:1px solid var(--line);padding-top:9px;font-size:10px;color:#7c879a;line-height:1.4;}
+  .rail .src{margin-bottom:4px;} .rail .lim{color:var(--ink-soft);}
+  .rail .next{color:var(--fam);font-style:italic;font-weight:600;margin-top:4px;display:block;}
+  .askline{font-size:12px;font-weight:600;color:var(--ink);margin-top:11px;text-align:center;font-style:italic;}
+  .yourturn{font-size:12px;color:var(--ink);} .yourturn b{color:var(--fam);}
+  .twobox{display:flex;gap:9px;align-items:stretch;}
+  .bx{flex:1;background:#fff;border:1px solid #c8ddf2;border-radius:8px;padding:9px;font-size:11.4px;}
+  .bx.good{border-color:var(--fam);border-width:1.6px;} .bx.bad{opacity:.74;}
+  .bxh{font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:5px;color:var(--fam);}
+  .bx.bad .bxh{color:#9a8278;}
+  .stepscol{display:flex;flex-direction:column;gap:6px;}
+  .scard{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #c8ddf2;border-radius:8px;padding:8px 10px;font-size:11.6px;}
+  .scard.hi{border-color:var(--fam);border-width:1.6px;}
+  .sn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--fam);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .scard b{color:var(--ink);}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{font-size:11px;padding:4px 9px;border-radius:12px;background:#fff;border:1px solid #bcd6f0;color:var(--ink);}
+  .chip.clash{background:#f4ece8;border-color:#e4c3b6;color:#8a6a5c;}
+  .callout{font-size:11px;color:#1d4e86;background:#fff;border:1px dashed #9cc1e8;border-radius:8px;padding:7px 10px;margin-top:9px;}
+  .dig{text-align:center;color:var(--fam);font-size:15px;margin:5px 0;}
+  /* layer / iceberg */
+  .layer{border-radius:9px;overflow:hidden;border:1px solid #c8ddf2;}
+  .surface{background:#fff;padding:9px 11px;font-size:11.4px;}
+  .waterline{background:var(--fam);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.4px;padding:4px 11px;text-transform:uppercase;}
+  .under{background:var(--fam-tint);padding:9px 11px;font-size:11.4px;}
+  .surface .t,.under .t{font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--fam);}
+  /* gate */
+  .gate{display:flex;align-items:stretch;gap:0}
+  .phase{flex:1;background:#fff;border:1px solid #c8ddf2;border-radius:8px;padding:9px;font-size:11.3px;}
+  .gatebar{width:34px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--fam);font-weight:800;}
+  .phase .ph{font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--fam);margin-bottom:4px;}
+  /* 635 */
+  .f635{display:flex;justify-content:space-between;text-align:center;gap:6px;}
+  .f635 .u{flex:1;background:#fff;border:1px solid #c8ddf2;border-radius:8px;padding:8px 4px;font-size:10px;color:var(--ink);}
+  .f635 .u b{display:block;color:var(--fam);font-size:16px;}
+  @media print{body{background:#fff;padding:0;}.card{box-shadow:none;page-break-inside:avoid;}}
+
+/* ===== PRINT-READY: open in Chrome, Cmd/Ctrl+P, Save as PDF, turn ON Background graphics ===== */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  @page{size:3.7in 6.3in;margin:0;}
+  html,body{background:#fff!important;padding:0!important;margin:0!important;}
+  .wrap{max-width:none!important;margin:0!important;padding:0!important;}
+  .wrap>h1,.sub,.legend,.pairlabel,.note{display:none!important;}
+  .pair{display:block!important;gap:0!important;margin:0!important;}
+  .card{width:3.7in!important;min-height:0!important;height:auto!important;margin:0 auto!important;
+        border:none!important;border-radius:0!important;box-shadow:none!important;
+        page-break-after:always!important;break-inside:avoid!important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Family F — Collaboration &amp; Conflict <span style="font-size:14px;color:#9aa3b4">(renamed from “Working Through Others”)</span></h1>
+  <p class="sub">The interpersonal tissue between all the other families. Seven cards — three new (<b>Find the Interest</b>, <b>Steelman Before You Argue</b>, <b>Disagree and Commit</b>) bring it from four to a real arc: concept → get under the position → steelman → ask → write → pre-mortem → commit. Research leads; the Leader in Me line rides the bottom rail.</p>
+
+  <!-- ===================================================== F1 -->
+  <div class="pairlabel">F1 — Concept · back = surface vs underneath</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/><path d="M7 5h7" opacity=".5"/></svg> Collaboration &amp; Conflict</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5" opacity=".6"/></svg></span></div>
+      <div class="kicker">Why a divided staff rarely splits over the work itself</div>
+      <div class="title">The Conflict Is Not the Curriculum</div>
+      <div class="hook">When a faculty splits into camps, the fight looks like it's about the pacing guide. Underneath, it's almost always about trust. Treating the surface disagreement as the real problem keeps it going.</div>
+      <div class="research">Folklore says task conflict is healthy — a team arguing about the work sharpens it. De Dreu and Weingart gathered the studies and found the opposite: across thirty, disagreement about the task hurt performance about as much as personal friction did, and the two almost never stay separate. In an ongoing staff, a disagreement about curriculum gets felt as a disagreement about people. So when a building divides, don't make the camps debate the work harder — rebuild the trust underneath.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict · Concept</div>
+      <div class="backtitle">Read the layer under the issue</div>
+      <div class="instrument">
+        <div class="inst-label">▦ Surface vs temperature</div>
+        <div class="layer">
+          <div class="surface"><span class="t">The presenting issue — professional</span><br>the pacing guide · the assessment · the schedule</div>
+          <div class="waterline">↓ the real layer ↓</div>
+          <div class="under"><span class="t">The temperature — personal</span><br>“those teachers” · stopped sharing materials · frosty for reasons no one names</div>
+        </div>
+        <div class="callout">Order that works: <b>trust first, task second.</b> Push the work in a low-trust room and both get worse.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Name the real layer without blame: “I think we're stuck on more than the schedule.” Then move to the relational work — a shared goal both camps care about, conversations where each side is heard.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Notice the pull to adjudicate the surface issue because it feels concrete. The slower work is the trust underneath — and it's the work that holds.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. De Dreu &amp; Weingart (2003), <i>Task vs relationship conflict: A meta-analysis. J. Applied Psychology, 88(4)</i> (ρ = −.23, 30 studies).</div><div class="lim">◆ Leader in Me: the Emotional Bank Account®; Habit 4, Think Win-Win®</div><span class="next">Try next → Find the Interest Behind the Position</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== F5 (NEW) -->
+  <div class="pairlabel">F5 <span style="color:#2a7d4f">(new)</span> — Tool · back = dig beneath the position</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⌖ when two sides are stuck on what</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="9" r="6"/><path d="M11 6v6M8 9h6" opacity=".55"/><path d="M15.5 13.5 21 19"/></svg></span></div>
+      <div class="kicker">When two sides are stuck</div>
+      <div class="title">Find the Interest Behind the Position</div>
+      <div class="hook">Most stuck disagreements are two positions hiding two interests that aren't actually opposed. The position is what someone decided; the interest is why. Get under the what and the deal reappears.</div>
+      <div class="research">Fisher and Ury's work on principled negotiation drew the line that resolves more conflicts than any tactic: a position is the solution someone has latched onto (“we need a later start”); an interest is the underlying need driving it (“I can't get my own kids to school on time”). Positions collide; interests often don't. Surface the interests behind two clashing positions and you frequently find a third option that meets both.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the move →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict · Tool</div>
+      <div class="backtitle">Dig from the what to the why</div>
+      <div class="instrument">
+        <div class="inst-label">⛏ Beneath the positions</div>
+        <div class="chips" style="justify-content:space-between"><span class="chip clash">“later start”</span><span class="chip clash">“earlier start”</span></div>
+        <div class="dig">▼ &nbsp; what would that solve for you? &nbsp; ▼</div>
+        <div class="chips" style="justify-content:space-between"><span class="chip">childcare timing</span><span class="chip">daylight for athletics</span></div>
+        <div class="callout" style="text-align:center">a third option both can live with — a staggered or flex schedule</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Ask “what would that get you?” until you hit the interest. Positions are negotiable once you know the need underneath — the fight was rarely about the stated demand.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Your own position is a solution too. Name the interest under it so you're not defending a stance past its usefulness.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Fisher &amp; Ury (1981), <i>Getting to Yes</i> — interest-based (principled) negotiation.</div><div class="lim">◆ Leader in Me: Habit 4, Think Win-Win®; Habit 5, Seek First to Understand®</div><span class="next">Try next → Steelman Before You Argue</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== F6 (NEW) -->
+  <div class="pairlabel">F6 <span style="color:#2a7d4f">(new)</span> — Practice · back = straw man vs steel man</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict</div><span class="typepill">PRACTICE</span></div>
+      <div class="tagrow"><span class="tag">↻ before you push your own view</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V5z"/><path d="M12 7v8M9 10l3-3 3 3"/></svg></span></div>
+      <div class="kicker">Before you push your view</div>
+      <div class="title">Steelman Before You Argue</div>
+      <div class="hook">Before you make your case, build the other side's — stronger than they could. Stating the best version of the view you disagree with lowers the heat and sharpens your own thinking.</div>
+      <div class="research">A steelman is the opposite of a straw man: the strongest, most reasonable form of the position you're about to argue against. Research on “considering the opposite” shows that deliberately constructing the case against your own view corrects the biased way people assimilate evidence — you stop only seeing what confirms you. In a divided room it also signals you've understood the other side, which lowers defensiveness before you've said a word of your own.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the move →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict · Practice</div>
+      <div class="backtitle">Build the strongest opposing case</div>
+      <div class="instrument">
+        <div class="inst-label">⚔ Straw man vs steel man</div>
+        <div class="twobox">
+          <div class="bx bad"><div class="bxh">Straw man ✗</div>the weakest version of their view, easy to knock down — and it convinces no one</div>
+          <div class="bx good"><div class="bxh">Steel man ✓</div>their case at its strongest, stated so well they'd say “yes, that's what I mean”</div>
+        </div>
+        <div class="askline">State their best case first — <i>then</i> add yours. Can't state it well? You don't understand the issue yet.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Open a contested decision by asking someone to steelman the side you lean against. It de-risks the call and makes disagreement safe to voice.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>Pairs with.</b> This stress-tests an <i>argument</i>; Ask, Do Not Assume reads an actual <i>person</i>. Unsure what they really mean? Ask first, then steelman what you heard.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Lord, Lepper &amp; Preston (1984), <i>Considering the opposite: A corrective strategy for social judgment. J. Personality &amp; Social Psychology, 47(6).</i></div><div class="lim">◆ Leader in Me: Habit 5, Seek First to Understand®; Habit 6, Synergize®</div><span class="next">Try next → Ask, Do Not Assume</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== F2 -->
+  <div class="pairlabel">F2 — Practice · back = ask, then play it back</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict</div><span class="typepill">PRACTICE</span></div>
+      <div class="tagrow"><span class="tag">↻ to close the gap between two people</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h6M8 13h4"/><path d="M3 18V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8z"/><path d="M16 14h3a2 2 0 0 1 2 2v4l-3-2"/></svg></span></div>
+      <div class="kicker">The practice that closes the gap between two people</div>
+      <div class="title">Ask, Do Not Assume</div>
+      <div class="hook">The advice everyone gives for conflict is to put yourself in the other person's shoes. The research says that makes you more confident and no more accurate. The practice that works is simpler: ask them.</div>
+      <div class="research">Eyal, Steffel, and Epley ran 25 experiments on how people understand each other. Imagining your way into someone's mind — perspective taking — did not improve accuracy, and often made it worse, because you project what you'd feel onto them. What worked was perspective getting: asking the person and listening. In their strongest test the gap between guessing and asking was enormous.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict · Practice</div>
+      <div class="backtitle">Gather it — don't generate it</div>
+      <div class="instrument">
+        <div class="inst-label">↺ Ask &amp; play back</div>
+        <div class="stepscol">
+          <div class="scard"><span class="sn">1</span><div>Set the rule: each side asks, and must repeat back what they heard before responding. No defending until the other agrees you understood.</div></div>
+          <div class="scard"><span class="sn">2</span><div>Ask genuine questions: “What does this look like from where you sit?” Asked to learn, not to score.</div></div>
+          <div class="scard hi"><span class="sn">3</span><div>Require the playback — restate their view until they say “yes, that's it.” This single step stops the projecting.</div></div>
+          <div class="scard"><span class="sn">4</span><div>Find the goal you both want — usually the kids — and build from there.</div></div>
+        </div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> When a teacher brings a frustration with a colleague, resist supplying the colleague's motives. Ask, “Have you asked them what they were thinking?” and help set up the conversation.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> When you're sure you know why someone did something, treat that certainty as a flag. You're probably projecting. Go ask.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Eyal, Steffel &amp; Epley (2018), <i>Perspective mistaking. J. Personality &amp; Social Psychology, 114(4)</i> — getting beats taking.</div><div class="lim">◆ Leader in Me: Habit 5, Seek First to Understand®; Habit 4, Think Win-Win®</div><span class="next">Try next → Listen to Understand First</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== F3 -->
+  <div class="pairlabel">F3 — Tool · back = the 6-3-5 mechanic</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⌖ when a meeting needs real ideas, not the loudest</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span></div>
+      <div class="kicker">Use it when a meeting needs real ideas, not the loudest ones</div>
+      <div class="title">Write Before You Talk</div>
+      <div class="hook">The team meets, someone throws out a direction, a few heads nod, and an hour later you have one idea dressed up as a decision. The fix is to have everyone write first and talk second.</div>
+      <div class="research">Six decades of research on group idea generation point to a finding most leaders never hear. Mullen and colleagues showed a group brainstorming out loud reliably produces fewer ideas than the same people thinking on their own — only one can talk at a time, the early idea anchors everyone, and reticent members hold back. When the same teams write in parallel and pass them around, the idea count climbs sharply, and the input no longer belongs only to whoever speaks first.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict · Tool</div>
+      <div class="backtitle">Write in parallel, then cluster</div>
+      <div class="instrument">
+        <div class="inst-label">▦ The 6-3-5 format</div>
+        <div class="f635">
+          <div class="u"><b>6</b>people</div>
+          <div class="u"><b>3</b>ideas each</div>
+          <div class="u"><b>5</b>min, then pass</div>
+        </div>
+        <div class="callout" style="text-align:center">repeat a few rounds → 100+ ideas in 30 min → take names off → cluster by theme → discuss the clusters, not the personalities</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Use it for any real problem — the master schedule, the intervention plan. Save open discussion for choosing among ideas, the part a group does well. The shy expert gets the same airtime as the confident talker.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> The meetings where you already know what you want are the ones writing-first will surprise you — it surfaces ideas your own confidence was about to close off.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Mullen, Johnson &amp; Salas (1991), <i>Productivity loss in brainstorming groups. Basic &amp; Applied Social Psychology, 12(1)</i>; Paulus et al. (2013) on parallel writing.</div><div class="lim">◆ Leader in Me: Habit 6, Synergize®; a Think Win-Win® climate</div><span class="next">Try next → Run the Pre-Mortem</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== F4 -->
+  <div class="pairlabel">F4 — Tool · back = assume it already failed</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⌖ just before you commit to a plan</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l3 2"/></svg></span></div>
+      <div class="kicker">Use it just before you commit to a plan</div>
+      <div class="title">Run the Pre-Mortem</div>
+      <div class="hook">A plan feels strongest in the room where you build it — the worst place to spot what will sink it. The pre-mortem finds the weak points while there's still time to fix them.</div>
+      <div class="research">Mitchell, Russo, and Pennington tested a small shift in how people think about a future event. Ask a team why a plan might fail and you get vague worries. Tell them it has already failed and ask why, and the reasons get specific, concrete, and roughly a third more numerous. Treating failure as a settled fact frees people to name what politeness and optimism usually keep off the table.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict · Tool</div>
+      <div class="backtitle">Travel to the failure, then work back</div>
+      <div class="instrument">
+        <div class="inst-label">⏪ The pre-mortem (≈15 min)</div>
+        <div class="stepscol">
+          <div class="scard hi"><span class="sn">1</span><div>Set the scene as <b>already failed</b>: “It's June. We did this and it didn't work at all. Picture it.”</div></div>
+          <div class="scard"><span class="sn">2</span><div>Write alone, 5 min — every reason it failed. Individual generation is what makes it work.</div></div>
+          <div class="scard"><span class="sn">3</span><div>Go around, one reason each, record all. No defending the plan.</div></div>
+          <div class="scard"><span class="sn">4</span><div>Pull the 2–3 that surprised people → adjust or build a contingency → name who owns each.</div></div>
+        </div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Works for a hiring decision, a schedule change, a new initiative. It gives the cautious a sanctioned moment to voice the concern they'd otherwise swallow — no one has to be the lone skeptic.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> More risks named isn't a better plan by itself. The pre-mortem surfaces what to watch; the follow-through is still yours.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Mitchell, Russo &amp; Pennington (1989), <i>Back to the future: Temporal perspective. J. Behavioral Decision Making, 2(1)</i> — prospective hindsight ≈ +30% reasons.</div><div class="lim">◆ Leader in Me: Habit 2, Begin With the End in Mind®; 4DX®, Discipline 1</div><span class="next">Try next → Disagree and Commit</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== F7 (NEW) -->
+  <div class="pairlabel">F7 <span style="color:#2a7d4f">(new)</span> — Practice · back = the open → committed gate</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict</div><span class="typepill">PRACTICE</span></div>
+      <div class="tagrow"><span class="tag">↻ how a decision actually sticks</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M9.5 16l2 2 3.5-3.5"/></svg></span></div>
+      <div class="kicker">How a decision actually sticks</div>
+      <div class="title">Disagree and Commit</div>
+      <div class="hook">A team that never surfaces real disagreement makes worse decisions — and a team that never closes one makes none. Protect genuine dissent first, then commit together, including those who lost the argument.</div>
+      <div class="research">Charlan Nemeth found that authentic dissent — a real minority view, voiced — broadens a group's thinking and improves decision quality, while a contrived devil's advocate does far less. But dissent without closure stalls. The pairing that works: invite and protect genuine disagreement while the decision is open, then ask for commitment from everyone once it's made. People will commit to a decision they lost — if they were truly heard first.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the move →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h9a3 3 0 0 1 0 6h-1v3l-4-3H7a3 3 0 0 1 0-6z"/></svg> Collaboration &amp; Conflict · Practice</div>
+      <div class="backtitle">Two phases, one clear gate</div>
+      <div class="instrument">
+        <div class="inst-label">⌖ Open, then closed</div>
+        <div class="gate">
+          <div class="phase"><div class="ph">While it's open</div>protect real dissent — authentic, not a token devil's advocate. The disagreement is the gift.</div>
+          <div class="gatebar">→<br>decide</div>
+          <div class="phase" style="border-color:var(--fam);border-width:1.6px"><div class="ph">Once it's decided</div>everyone commits — including those who argued the other way. Name who owns it.</div>
+        </div>
+        <div class="askline">The test: were the dissenters genuinely heard before the gate closed?</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Say it explicitly up front: “Disagree now, hard. Once we decide, we all carry it.” The rule makes it safe to push and clear when to stop.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Resist a fast, smooth consensus. A room that simply goes along isn't agreement — it's the bandwagon. The voiced disagreement is what protects the decision.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Nemeth (2001), <i>Devil's advocate versus authentic dissent. European Journal of Social Psychology</i>; on dissent and decision quality.</div><div class="lim">◆ Leader in Me: Habit 6, Synergize®; Habit 4, Think Win-Win®</div><span class="next">Try next → A Weekly Rhythm of Commitments</span></div>
+    </div></div>
+  </div>
+
+</div>
+</body>
+</html>

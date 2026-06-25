@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family C — Conviction &amp; Cohesion (7 cards)</title>
+<style>
+  :root{ --ink:#001B49; --ink-soft:#43536e; --paper:#fff; --line:#dfe3ea;
+         --fam:#B5841A; --fam-tint:#FAF1D9; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef0f3;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:40px 24px 64px;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 6px;}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:820px;line-height:1.55;margin:0 0 26px;}
+  .pairlabel{width:100%;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:14px 0 2px;}
+  .pair{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:30px;align-items:flex-start;}
+  .card{width:355px;min-height:545px;background:var(--paper);border-radius:16px;box-shadow:0 6px 22px rgba(0,20,60,.13);overflow:hidden;display:flex;flex-direction:column;border:1px solid #e4e7ec;position:relative;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--fam);}
+  .pad{padding:20px 22px 16px;display:flex;flex-direction:column;height:100%;flex:1;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;}
+  .fam{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--fam);text-transform:uppercase;}
+  .glyph{width:21px;height:21px;flex:none;}
+  .typepill{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#fff;background:var(--fam);border-radius:5px;padding:3px 8px;}
+  .tagrow{margin-top:8px;display:flex;justify-content:flex-end;}
+  .tag{font-size:10.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:14px;padding:3px 9px;}
+  .motif{display:flex;align-items:center;justify-content:center;margin:14px 0 4px;}
+  .badge{width:66px;height:66px;border-radius:50%;background:var(--fam-tint);display:flex;align-items:center;justify-content:center;border:1px solid #ecdcae;}
+  .badge svg{width:33px;height:33px;}
+  .kicker{font-style:italic;color:var(--ink-soft);font-size:13px;margin:6px 0 2px;}
+  .title{font-family:Georgia,serif;font-size:24px;line-height:1.12;margin:2px 0 10px;color:var(--ink);}
+  .hook{font-weight:700;font-size:14px;line-height:1.4;margin:0 0 9px;}
+  .research{font-size:12px;line-height:1.46;color:#2c3a52;margin:0;}
+  .flip{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);}
+  .flip .arrow{font-style:italic;color:var(--fam);font-weight:600;}
+  .backhead{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--fam);text-transform:uppercase;margin-top:4px;}
+  .backtitle{font-family:Georgia,serif;font-size:18px;color:var(--ink);margin:3px 0 12px;}
+  .instrument{background:var(--fam-tint);border:1px solid #ecdcae;border-radius:11px;padding:14px;margin-bottom:13px;}
+  .inst-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--fam);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+  .beats{display:flex;flex-direction:column;gap:9px;margin-bottom:10px;}
+  .beat{display:flex;gap:9px;font-size:12px;line-height:1.42;}
+  .beat .bi{flex:none;width:18px;height:18px;margin-top:1px;color:var(--fam);}
+  .beat b{color:var(--ink);}
+  .rail{margin-top:auto;border-top:1px solid var(--line);padding-top:9px;font-size:10px;color:#7c879a;line-height:1.4;}
+  .rail .src{margin-bottom:4px;} .rail .lim{color:var(--ink-soft);}
+  .rail .next{color:var(--fam);font-style:italic;font-weight:600;margin-top:4px;display:block;}
+  .askline{font-size:12px;font-weight:600;color:var(--ink);margin-top:11px;text-align:center;font-style:italic;}
+  .yourturn{font-size:12px;color:var(--ink);} .yourturn b{color:var(--fam);}
+  .fillbox{display:inline-block;border-bottom:1.5px solid var(--fam);min-width:54px;}
+  .twobox{display:flex;gap:9px;align-items:stretch;}
+  .bx{flex:1;background:#fff;border:1px solid #ecdcae;border-radius:8px;padding:9px;font-size:11.4px;}
+  .bx.good{border-color:var(--fam);border-width:1.6px;} .bx.bad{opacity:.72;}
+  .bxh{font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:5px;color:var(--fam);}
+  .bx.bad .bxh{color:#9a8278;}
+  .stepscol{display:flex;flex-direction:column;gap:6px;}
+  .scard{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #ecdcae;border-radius:8px;padding:8px 10px;font-size:11.6px;}
+  .scard.hi{border-color:var(--fam);border-width:1.6px;}
+  .sn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--fam);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .lbl{flex:none;width:84px;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--fam);text-transform:uppercase;padding-top:1px;}
+  .scard b{color:var(--ink);}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+  .chip{font-size:11px;padding:4px 9px;border-radius:12px;background:#fff;border:1px solid #e7d4a4;color:var(--ink);}
+  .callout{font-size:11px;color:#7a5e12;background:#fff;border:1px dashed #d8bd6a;border-radius:8px;padding:7px 10px;margin-top:9px;}
+  .ladder{display:flex;flex-direction:column;gap:0;}
+  .rung{background:#fff;border:1px solid #ecdcae;border-radius:8px;padding:8px 10px;font-size:11.6px;margin-bottom:6px;}
+  .rung .rl{font-size:9.5px;font-weight:800;letter-spacing:.5px;color:var(--fam);text-transform:uppercase;}
+  .rung.top{border-color:var(--fam);border-width:1.6px;}
+  .up{text-align:center;color:var(--fam);font-size:14px;margin:-2px 0 4px;}
+  @media print{body{background:#fff;padding:0;}.card{box-shadow:none;page-break-inside:avoid;}}
+
+/* ===== PRINT-READY: open in Chrome, Cmd/Ctrl+P, Save as PDF, turn ON Background graphics ===== */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  @page{size:3.7in 6.3in;margin:0;}
+  html,body{background:#fff!important;padding:0!important;margin:0!important;}
+  .wrap{max-width:none!important;margin:0!important;padding:0!important;}
+  .wrap>h1,.sub,.legend,.pairlabel,.note{display:none!important;}
+  .pair{display:block!important;gap:0!important;margin:0!important;}
+  .card{width:3.7in!important;min-height:0!important;height:auto!important;margin:0 auto!important;
+        border:none!important;border-radius:0!important;box-shadow:none!important;
+        page-break-after:always!important;break-inside:avoid!important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Family C — Conviction &amp; Cohesion</h1>
+  <p class="sub">When the staff trusts that, together, it can move the outcome. Seven cards — two new (<b>Borrow Confidence from a Near-Peer</b>, <b>Connect the Work to a Why</b>), with C1 retitled to <b>Shared Confidence</b>. Research leads; transformational and collective-efficacy work form the backbone; the Leader in Me line rides the bottom rail.</p>
+
+  <!-- ===================================================== C1 -->
+  <div class="pairlabel">C1 — Concept · back = what feeds the confidence  <span style="color:#9a7a13">(retitled from “belief”)</span></div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="2.6"/><circle cx="16" cy="9" r="2.6"/><path d="M3 19a5 5 0 0 1 9-3 5 5 0 0 1 9 3"/></svg></span></div>
+      <div class="kicker">Why the staff's collective confidence matters most</div>
+      <div class="title">Shared Confidence Lifts Every Classroom</div>
+      <div class="hook">When a staff trusts that together they can move outcomes for kids, they teach like it — they try the harder approach, stay with a struggling student longer, and pull each other forward.</div>
+      <div class="research">Rachel Eells gathered decades of studies and found one thing that tracked with achievement across subjects and settings: whether teachers trusted that, as a group, they could make a difference beyond what students brought through the door. Hattie later placed that collective confidence near the top of what moves learning — a striking finding worth holding with humility, since the headline rests largely on that body of work. Even held carefully, it points somewhere useful: a school grows this through what teachers see themselves and each other accomplish.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion · Concept</div>
+      <div class="backtitle">Four conditions you can put on a calendar</div>
+      <div class="instrument">
+        <div class="inst-label">▣ What feeds the confidence</div>
+        <div class="chips">
+          <span class="chip">a shared goal</span>
+          <span class="chip">knowing each other's work</span>
+          <span class="chip">protected time to reflect together</span>
+          <span class="chip">trusted to decide their next steps</span>
+        </div>
+        <div class="callout">Each one is concrete enough to schedule — confidence grows from conditions, not pep talks.</div>
+        <div class="askline">Watch for a win, then make the cause visible: “You changed how you taught this — look what happened.”</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Linking their effort to a result is what turns one win into conviction. Catch the moment a team succeeds at something hard and name the cause out loud.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Your own confidence sets the ceiling. On weeks you doubt the staff can move a stuck number, they feel it. Find your evidence that this group has done hard things before.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Donohoo (2017), <i>Collective Efficacy</i>; building on Eells (2011) and Hattie (2016).</div><div class="lim">◆ Leader in Me: the Leadership Culture; Habit 6, Synergize®</div><span class="next">Try next → Borrow Confidence from a Near-Peer</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== C6 (NEW) -->
+  <div class="pairlabel">C6 <span style="color:#2a7d4f">(new)</span> — Tool · back = pick the right model</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⌖ when a teacher doubts it can work</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="18" cy="9.5" r="2"/><path d="M15.5 19a3.5 3.5 0 0 1 6.3-2.1"/></svg></span></div>
+      <div class="kicker">When a teacher doubts an approach can work</div>
+      <div class="title">Borrow Confidence from a Near-Peer</div>
+      <div class="hook">When a teacher doesn't believe an approach can work in their room, the fastest way to change that isn't a pep talk — it's watching a teacher like them pull it off.</div>
+      <div class="research">Bandura identified four sources of confidence; the second-strongest is vicarious experience — seeing someone succeed. The catch the research adds: the model has to feel like a near-peer. Watching a superstar or the principal doesn't transfer — “of course she can.” Watching a teacher with the same kids, the same constraints, the same room down the hall does. Similarity is the active ingredient.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the move →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion · Tool</div>
+      <div class="backtitle">Whose success actually transfers</div>
+      <div class="instrument">
+        <div class="inst-label">↔ Pick the model that's like them</div>
+        <div class="twobox">
+          <div class="bx bad"><div class="bxh">Doesn't transfer</div>the star teacher · the principal · the polished PD video — “that's not my room”</div>
+          <div class="bx good"><div class="bxh">Transfers</div>the colleague down the hall — same grade, same kids, same constraints</div>
+        </div>
+        <div class="yourturn" style="margin-top:11px"><b>The move:</b> spot a near-peer already doing it → arrange a 15-min watch → name it: “they have your kids and your constraints.”</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Pair the doubter with a near-peer, not your best teacher. The point that lands is “someone like me did this here,” not “look how good she is.”</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>Pairs with.</b> Make the Win Visible builds confidence from a team's <i>own</i> success (mastery); this builds it from a peer's (vicarious). Use both.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Bandura (1997), <i>Self-Efficacy: The Exercise of Control</i> — vicarious experience; with Goddard et al. (2000) on collective efficacy.</div><div class="lim">◆ Leader in Me: Habit 6, Synergize®; Empowering Instruction</div><span class="next">Try next → Make the Win Visible</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== C2 -->
+  <div class="pairlabel">C2 — Tool · back = trace the win back</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⌖ right after a team tries something new</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 3 3 6-7"/><path d="M17 5h4v4"/></svg></span></div>
+      <div class="kicker">Use it right after a team tries something new</div>
+      <div class="title">Make the Win Visible</div>
+      <div class="hook">A team that can see its own fingerprints on a good result will trust it can do it again. Most wins go by unnamed. This is how you catch one.</div>
+      <div class="research">The strongest source of a team's confidence is a mastery experience — a moment when people see clear evidence that what they did caused something good. Bandura found these lived proof points build conviction more powerfully than any pep talk. Schools are full of them, and they slip past unmarked because everyone is already on to the next thing. A few minutes tracing a result back to the team's own actions turns ordinary progress into fuel.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion · Tool</div>
+      <div class="backtitle">From their action to the result, out loud</div>
+      <div class="instrument">
+        <div class="inst-label">⌕ Trace the win (5 min)</div>
+        <div class="stepscol">
+          <div class="scard"><span class="sn">1</span><div>Put the evidence in front of the team — small and specific. One class set of work is enough.</div></div>
+          <div class="scard"><span class="sn">2</span><div>Ask what changed: “What's different here from a month ago?”</div></div>
+          <div class="scard hi"><span class="sn">3</span><div>Name what the team <i>did</i> to cause it — the line from action to result, explicit and out loud.</div></div>
+          <div class="scard"><span class="sn">4</span><div>Ask what this means they can do next. Point the new confidence at the next hard thing.</div></div>
+        </div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Five minutes at the start of a meeting. The habit you're building is causal: results come from what we choose to do — and we can choose to do it again.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Bandura (1997), <i>Self-Efficacy: The Exercise of Control.</i></div><div class="lim">◆ Leader in Me: 4DX®, Discipline 3 — a compelling scoreboard</div><span class="next">Try next → Open the Classroom Doors</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== C3 -->
+  <div class="pairlabel">C3 — Practice · back = open the doors (kept clean)</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion</div><span class="typepill">PRACTICE</span></div>
+      <div class="tagrow"><span class="tag">↻ a regular habit that spreads what works</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h5a1 1 0 0 1 1 1v15"/><path d="M3 20h16"/><path d="M13 20V3.5L5 5v15"/><circle cx="11" cy="12" r=".8" fill="var(--fam)"/></svg></span></div>
+      <div class="kicker">A regular habit that spreads what works</div>
+      <div class="title">Open the Classroom Doors</div>
+      <div class="hook">In most schools, teachers spend their careers a wall apart and rarely see each other teach. Opening those doors is one of the surest ways a staff grows its conviction.</div>
+      <div class="research">When teachers watch a colleague handle something well, two things happen at once: they pick up a usable practice, and they see proof that someone down the hall is solving the problem they face — which makes it feel solvable. Researchers studying where collective confidence comes from keep landing on the same condition: teachers who know each other's work trust the group more.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the practices →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion · Practice</div>
+      <div class="backtitle">Pick one, hold it on a rhythm</div>
+      <div class="instrument">
+        <div class="inst-label">⌖ Ways to open a door</div>
+        <div class="stepscol">
+          <div class="scard"><span class="sn">1</span><div>Short, low-stakes peer visits — 15 min, one thing to watch for, no evaluation.</div></div>
+          <div class="scard"><span class="sn">2</span><div>Open meetings with a 2-min “here's something working in my room.” Rotate who shares.</div></div>
+          <div class="scard"><span class="sn">3</span><div>Spot a strong practice on a walkthrough? Ask that teacher to host a colleague.</div></div>
+          <div class="scard hi"><span class="sn">4</span><div>Go first — invite someone to watch you do something you're still working on.</div></div>
+        </div>
+        <div class="callout">Keep it clean: the moment it feels like evaluation, the doors close. Stay out of the grading seat for these.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Put it on the calendar so it survives a busy week. A rhythm of 15-minute visits, held often, does more than one grand observation day.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Walk into rooms to learn — no clipboard, no fix in mind. Your presence as a learner gives everyone permission to be one.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Donohoo (2017); Tschannen-Moran &amp; Barr (2004), <i>Leadership and Policy in Schools, 3(3).</i></div><div class="lim">◆ Leader in Me: Habit 6, Synergize®; Empowering Instruction</div><span class="next">Try next → Hand Over a Real Decision</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== C4 -->
+  <div class="pairlabel">C4 — Concept · back = four ways a staff reads “us”</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="2.4"/><path d="M8 16a4 4 0 0 1 8 0"/></svg></span></div>
+      <div class="kicker">People follow a leader who is one of them</div>
+      <div class="title">Lead as One of Us</div>
+      <div class="hook">A staff gives the most to a leader they see as one of their own — not above the work, part of it. That shared sense of <i>us</i> turns a position into real influence.</div>
+      <div class="research">A body of leadership research across more than a hundred studies found the leaders people trust and follow most are the ones who embody the group — who stand for what the group stands for and act in its interest, not their own. The link to trust and commitment was among the strongest in the field. For a principal, influence comes less from the title on the door than from whether teachers see you as in this with them.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion · Concept</div>
+      <div class="backtitle">The four lines a staff reads you on</div>
+      <div class="instrument">
+        <div class="inst-label">▦ Four ways to build “us”</div>
+        <div class="stepscol">
+          <div class="scard"><span class="lbl">One of us</span><div>share the work &amp; its values — still teach a lesson, eat in the staff room</div></div>
+          <div class="scard"><span class="lbl">Act for us</span><div>make a hard call in the staff's interest — and name that you did</div></div>
+          <div class="scard"><span class="lbl">Build the us</span><div>knit different people into one group</div></div>
+          <div class="scard"><span class="lbl">Make us matter</span><div>give the group visible weight, inside the building and beyond</div></div>
+        </div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> The signals are concrete — a lesson taught now and then, a call named as made for them, the story of who this staff is. Each says you belong to the group you lead.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Not about pretending to be one of the team when the role requires standing apart. It's about the staff knowing whose side you're on — then you can ask hard things and be followed.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Steffens et al. (2021), <i>Leader group prototypicality meta-analysis. Org. Psychology Review, 11(1)</i> (k=128, N=32,834; trust r=.53).</div><div class="lim">◆ Leader in Me: the Leadership Culture; Habit 4, Think Win-Win®; Habit 6</div><span class="next">Try next → Name What We Stand For</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== C5 -->
+  <div class="pairlabel">C5 — Practice · back = the lines to say out loud</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion</div><span class="typepill">PRACTICE</span></div>
+      <div class="tagrow"><span class="tag">↻ say out loud who this staff is</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l16-7-5 16-3-6z"/><path d="M11 13l3-3"/></svg></span></div>
+      <div class="kicker">Say out loud who this staff is</div>
+      <div class="title">Name What We Stand For</div>
+      <div class="hook">A staff becomes a “we” when someone keeps naming what they share. Saying out loud who this group is turns a collection of teachers into one team.</div>
+      <div class="research">The same research on identity leadership points to a practice any principal can build into the calendar. Leaders who regularly articulate who the group is — its values, its story, what makes it distinct — strengthen the connection that drives trust and commitment. It does not happen by accident: a staff's sense of <i>us</i> grows when a leader names it on purpose and often, turning scattered good moments into a shared story.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the lines →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion · Practice</div>
+      <div class="backtitle">Four things worth saying out loud</div>
+      <div class="instrument">
+        <div class="inst-label">❝ Name it — in a few minutes</div>
+        <div class="stepscol">
+          <div class="scard"><span class="lbl">One of them</span><div>“I came up through these grades. I know what a Tuesday in October feels like.”</div></div>
+          <div class="scard"><span class="lbl">Act for them</span><div>“I pushed back on that request — it would've cost you time you don't have.”</div></div>
+          <div class="scard"><span class="lbl">Story of us</span><div>“Did you see how this team rallied around that family? That's who we are.”</div></div>
+          <div class="scard"><span class="lbl">We matter</span><div>“People noticed what happens here.”</div></div>
+        </div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Who a group is doesn't live on a poster. It lives in what gets said out loud, repeatedly, by the person leading. Each naming makes the “we” a little more real.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Keep a running note of moments that show this staff at its best. You'll always have one ready to name — and collecting them sharpens your own conviction.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Steffens, Haslam et al. (2014), <i>Identity Leadership Inventory. The Leadership Quarterly, 25(5).</i></div><div class="lim">◆ Leader in Me: the Leadership Culture; the Lighthouse Team; Habit 2</div><span class="next">Try next → Connect the Work to a Why</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== C7 (NEW) -->
+  <div class="pairlabel">C7 <span style="color:#2a7d4f">(new)</span> — Concept · back = the task-to-why ladder</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17a4 4 0 0 1 0-5.6l2-2a4 4 0 0 1 5.6 5.6L15.5 16"/><path d="M15 7a4 4 0 0 1 0 5.6l-2 2A4 4 0 0 1 7.4 9L8.5 8"/></svg></span></div>
+      <div class="kicker">Beyond the metric</div>
+      <div class="title">Connect the Work to a Why</div>
+      <div class="hook">People give their best to work that means something. A leader who ties the daily task to a larger why earns effort a target alone never will.</div>
+      <div class="research">Across hundreds of studies, transformational leadership — and its inspirational-motivation component in particular — predicts effort, commitment, and performance beyond expectations. The mechanism is meaning: when people see how today's work connects to a purpose they care about, they bring discretionary effort a job description can't require. Bass found this the most consistently effective leadership style for these outcomes.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.2 5.5.8-4 3.9 1 5.6L12 20.5 7 17.5l1-5.6-4-3.9 5.5-.8z"/></svg> Conviction &amp; Cohesion · Concept</div>
+      <div class="backtitle">Climb from the task to the why</div>
+      <div class="instrument">
+        <div class="inst-label">▲ The task-to-why ladder</div>
+        <div class="ladder">
+          <div class="rung top"><span class="rl">the why</span><br>this child reads by third grade — the door that stays open for life</div>
+          <div class="up">▲</div>
+          <div class="rung"><span class="rl">the goal</span><br>every K–2 reader at benchmark by May</div>
+          <div class="up">▲</div>
+          <div class="rung"><span class="rl">the task</span><br>enter this week's reading data</div>
+        </div>
+        <div class="askline">Name the why out loud, often — don't assume it's obvious.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> The same task framed as purpose pulls more than the same task framed as compliance. Connect the data entry to the child it's for.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Find the why that's true for you. Borrowed purpose rings false — staff can tell the difference between a leader who means it and one reciting it.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Bass &amp; Riggio (2006), <i>Transformational Leadership</i> — inspirational motivation.</div><div class="lim">◆ Leader in Me: Habit 2, Begin With the End in Mind®; the Leadership Culture</div><span class="next">Try next → A Goal the Whole Staff Owns</span></div>
+    </div></div>
+  </div>
+
+</div>
+</body>
+</html>

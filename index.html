@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Principal's Leadership Deck</title>
+<style>
+  :root{
+    --ink:#001B49; --ink-soft:#43536e; --paper:#fff; --line:#e2e6ec;
+    --A:#1F7A8C; --B:#3E8E5A; --C:#B5841A; --D:#7A5AA6; --E:#C5532F; --F:#2D6CB5;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef0f3;color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased;}
+  .hero{background:var(--ink);color:#fff;padding:54px 24px 46px;text-align:center;
+        border-bottom:7px solid transparent;
+        border-image:linear-gradient(90deg,var(--A),var(--B),var(--C),var(--D),var(--E),var(--F)) 1;}
+  .hero .kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:10px;}
+  .hero h1{font-family:Georgia,serif;font-size:38px;margin:0 0 12px;line-height:1.1;}
+  .hero p{max-width:640px;margin:0 auto;font-size:15.5px;line-height:1.6;opacity:.9;}
+  .hero .meta{margin-top:16px;font-size:12.5px;opacity:.65;}
+  .wrap{max-width:1040px;margin:0 auto;padding:40px 24px 70px;}
+  h2{font-family:Georgia,serif;font-size:20px;margin:34px 0 4px;}
+  .lede{color:var(--ink-soft);font-size:14px;margin:0 0 18px;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+  a.tile{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);
+         border-radius:13px;overflow:hidden;transition:transform .12s ease,box-shadow .12s ease;}
+  a.tile:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,20,60,.13);}
+  .tile .band{height:8px;background:var(--c);}
+  .tile .body{padding:16px 18px 18px;}
+  .tile .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+  .tile .ltr{width:30px;height:30px;border-radius:8px;background:var(--c);color:#fff;font-family:Georgia,serif;
+             font-size:16px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+  .tile .count{font-size:11.5px;color:var(--ink-soft);background:#f1f3f7;border-radius:20px;padding:3px 10px;}
+  .tile h3{font-family:Georgia,serif;font-size:18px;margin:8px 0 4px;}
+  .tile p{font-size:12.8px;color:var(--ink-soft);line-height:1.45;margin:0;}
+  .tile .go{margin-top:11px;font-size:12px;font-weight:600;color:var(--c);}
+
+  .secondary{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:6px;}
+  a.doc{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);
+        border-left:4px solid #9aa3b4;border-radius:9px;padding:12px 14px;font-size:13px;transition:border-color .12s;}
+  a.doc:hover{border-left-color:var(--ink);}
+  a.doc b{color:var(--ink);}
+  a.doc span{color:var(--ink-soft);display:block;margin-top:2px;font-size:11.5px;}
+  footer{color:#8b94a6;font-size:11.5px;text-align:center;padding:26px;border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="kick">FranklinCovey Education · Leader in Me</div>
+    <h1>The Principal's Leadership Deck</h1>
+    <p>Small, research-backed moves for leading yourself and the people around you. Forty-nine cards across six families, plus twelve Applied Leadership paths — each card built on one piece of primary research, with the practice on the back.</p>
+    <div class="meta">49 cards · 6 families · 12 recipe paths</div>
+  </div>
+
+  <div class="wrap">
+    <h2>The six families</h2>
+    <p class="lede">Each opens a printable set of cards. Front sets up the idea and its research; flip for the move.</p>
+    <div class="grid">
+      <a class="tile" style="--c:var(--A)" href="leadership_deck_family_A_leading_yourself.html">
+        <div class="band"></div><div class="body">
+        <div class="top"><span class="ltr">A</span><span class="count">12 cards</span></div>
+        <h3>Leading Yourself</h3><p>Regulate yourself first, so you can lead from steady ground.</p>
+        <div class="go">Open family →</div></div></a>
+      <a class="tile" style="--c:var(--B)" href="leadership_deck_family_B_safety_trust.html">
+        <div class="band"></div><div class="body">
+        <div class="top"><span class="ltr">B</span><span class="count">8 cards</span></div>
+        <h3>Safety &amp; Trust</h3><p>Build the conditions that let people do their best work.</p>
+        <div class="go">Open family →</div></div></a>
+      <a class="tile" style="--c:var(--C)" href="leadership_deck_family_C_conviction_cohesion.html">
+        <div class="band"></div><div class="body">
+        <div class="top"><span class="ltr">C</span><span class="count">7 cards</span></div>
+        <h3>Conviction &amp; Cohesion</h3><p>Grow the staff's shared confidence that, together, it can move the outcome.</p>
+        <div class="go">Open family →</div></div></a>
+      <a class="tile" style="--c:var(--D)" href="leadership_deck_family_D_ownership.html">
+        <div class="band"></div><div class="body">
+        <div class="top"><span class="ltr">D</span><span class="count">6 cards</span></div>
+        <h3>Ownership</h3><p>Hand over real work, and protect the people doing it.</p>
+        <div class="go">Open family →</div></div></a>
+      <a class="tile" style="--c:var(--E)" href="leadership_deck_family_E_goal_execution.html">
+        <div class="band"></div><div class="body">
+        <div class="top"><span class="ltr">E</span><span class="count">9 cards</span></div>
+        <h3>Goal Execution</h3><p>Turn a goal set in August into a goal that moves by May.</p>
+        <div class="go">Open family →</div></div></a>
+      <a class="tile" style="--c:var(--F)" href="leadership_deck_family_F_collaboration_conflict.html">
+        <div class="band"></div><div class="body">
+        <div class="top"><span class="ltr">F</span><span class="count">7 cards</span></div>
+        <h3>Collaboration &amp; Conflict</h3><p>The interpersonal work of moving a group through disagreement to a decision.</p>
+        <div class="go">Open family →</div></div></a>
+    </div>
+
+    <h2>Start from the challenge</h2>
+    <p class="lede">When you already know the situation you're in, jump straight to a path.</p>
+    <div class="grid">
+      <a class="tile" style="--c:var(--ink)" href="leadership_deck_applied_leadership.html">
+        <div class="band"></div><div class="body">
+        <div class="top"><span class="ltr">★</span><span class="count">12 recipe paths</span></div>
+        <h3>Applied Leadership</h3><p>Twelve real situations — retention, burnout, behavior, flat scores, a split staff, the bottleneck principal — each with an ordered route through the deck.</p>
+        <div class="go">Open recipes →</div></div></a>
+    </div>
+
+    <h2>Behind the deck</h2>
+    <p class="lede">The working artifacts — useful for the team, not for printing as cards.</p>
+    <div class="secondary">
+      <a class="doc" href="leadership_deck_blueprint_v3.html"><b>Card blueprint</b><span>The full 49-card inventory, research-led</span></a>
+      <a class="doc" href="leadership_deck_research_dossier.html"><b>Research dossier</b><span>Primary source behind every new card</span></a>
+      <a class="doc" href="leadership_deck_wiring_map.html"><b>Threading &amp; recipe wiring</b><span>How every card and path connects</span></a>
+      <a class="doc" href="HOW_TO_PRINT_THE_DECK.md"><b>How to print</b><span>Turn any family into a PDF or physical cards</span></a>
+    </div>
+  </div>
+
+  <footer>The Principal's Leadership Deck · FranklinCovey Education · Leader in Me</footer>
+</body>
+</html>

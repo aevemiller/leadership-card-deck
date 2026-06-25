@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied Leadership — Recipe Cards (12)</title>
+<style>
+  :root{ --ink:#001B49; --ink-soft:#43536e; --paper:#fff; --line:#dfe3ea;
+         --fam:#001B49; --fam-tint:#eef1f7;
+         --A:#1F7A8C; --B:#3E8E5A; --C:#B5841A; --D:#7A5AA6; --E:#C5532F; --F:#2D6CB5; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef0f3;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:40px 24px 64px;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 6px;}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:840px;line-height:1.55;margin:0 0 18px;}
+  .legend{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px;font-size:11.5px;color:var(--ink-soft);}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .ld{width:11px;height:11px;border-radius:50%;}
+  .pairlabel{width:100%;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:14px 0 2px;}
+  .pair{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:30px;align-items:flex-start;}
+  .card{width:355px;min-height:560px;background:var(--paper);border-radius:16px;box-shadow:0 6px 22px rgba(0,20,60,.13);overflow:hidden;display:flex;flex-direction:column;border:1px solid #e4e7ec;position:relative;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,var(--A),var(--B),var(--C),var(--D),var(--E),var(--F));}
+  .pad{padding:20px 22px 16px;display:flex;flex-direction:column;height:100%;flex:1;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;}
+  .fam{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--ink);text-transform:uppercase;}
+  .glyph{width:21px;height:21px;flex:none;}
+  .typepill{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#fff;background:var(--ink);border-radius:5px;padding:3px 8px;}
+  .cat{font-style:italic;color:var(--ink-soft);font-size:12.5px;margin:14px 0 2px;}
+  .title{font-family:Georgia,serif;font-size:24px;line-height:1.12;margin:2px 0 11px;color:var(--ink);}
+  .seclab{font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin:0 0 3px;}
+  .problem{font-weight:700;font-size:13.6px;line-height:1.4;margin:0 0 11px;}
+  .why{font-size:12.1px;line-height:1.5;color:#2c3a52;margin:0;}
+  .flip{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);}
+  .flip .arrow{font-style:italic;color:var(--ink);font-weight:600;}
+  .backhead{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--ink);text-transform:uppercase;margin-top:4px;}
+  .backtitle{font-family:Georgia,serif;font-size:17px;color:var(--ink);margin:3px 0 11px;}
+  .inst-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--ink);margin-bottom:9px;display:flex;align-items:center;gap:6px;}
+  /* route */
+  .route{display:flex;flex-direction:column;gap:0;margin-bottom:12px;}
+  .rstep{display:flex;gap:9px;align-items:flex-start;position:relative;padding:5px 0 7px 0;}
+  .rnum{flex:none;width:21px;height:21px;border-radius:50%;background:var(--c);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:2;}
+  .rline{position:absolute;left:10px;top:21px;bottom:-2px;width:2px;background:#e2e6ec;z-index:1;}
+  .rstep:last-child .rline{display:none;}
+  .rbody{flex:1;padding-top:1px;}
+  .rname{font-size:12.2px;font-weight:600;color:var(--ink);}
+  .rcode{font-size:9.5px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 4px;margin-left:5px;vertical-align:middle;}
+  .rwhy{font-size:11px;color:var(--ink-soft);line-height:1.35;margin-top:1px;}
+  /* edge */
+  .edge{background:#fbf6ee;border:1px solid #ecdcc2;border-left:4px solid #C5532F;border-radius:8px;padding:9px 11px;margin-bottom:10px;}
+  .edge .el{font-size:9.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#b4501f;margin-bottom:3px;}
+  .edge .et{font-size:11.4px;line-height:1.45;color:#5a4a3a;}
+  .rail{margin-top:auto;border-top:1px solid var(--line);padding-top:9px;font-size:10px;color:#7c879a;line-height:1.4;}
+  .rail .lim{color:var(--ink-soft);}
+  @media print{body{background:#fff;padding:0;}.card{box-shadow:none;page-break-inside:avoid;}}
+
+/* ===== PRINT-READY: open in Chrome, Cmd/Ctrl+P, Save as PDF, turn ON Background graphics ===== */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  @page{size:3.7in 6.3in;margin:0;}
+  html,body{background:#fff!important;padding:0!important;margin:0!important;}
+  .wrap{max-width:none!important;margin:0!important;padding:0!important;}
+  .wrap>h1,.sub,.legend,.pairlabel,.note{display:none!important;}
+  .pair{display:block!important;gap:0!important;margin:0!important;}
+  .card{width:3.7in!important;min-height:0!important;height:auto!important;margin:0 auto!important;
+        border:none!important;border-radius:0!important;box-shadow:none!important;
+        page-break-after:always!important;break-inside:avoid!important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Applied Leadership — recipe cards</h1>
+  <p class="sub">Start from the challenge you actually face. Each card sets up the situation on the front; the back is the <b>path</b> — an ordered route through the deck, color-coded by family, ending in the boundary note that keeps the promise honest. Paths are wired against the full 49-card set, so every step resolves.</p>
+  <div class="legend">
+    <span><span class="ld" style="background:var(--A)"></span>A Leading Yourself</span>
+    <span><span class="ld" style="background:var(--B)"></span>B Safety &amp; Trust</span>
+    <span><span class="ld" style="background:var(--C)"></span>C Conviction &amp; Cohesion</span>
+    <span><span class="ld" style="background:var(--D)"></span>D Ownership</span>
+    <span><span class="ld" style="background:var(--E)"></span>E Goal Execution</span>
+    <span><span class="ld" style="background:var(--F)"></span>F Collaboration &amp; Conflict</span>
+  </div>
+
+  <!-- ============ APPLIED 1 ============ -->
+  <div class="pairlabel">Applied 1 · flagship</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">retention</div>
+      <div class="title">Keeping Your Teachers</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">Your best people are tired, and you can feel a few drifting toward the door. You can't raise pay or shrink classes — but you can change almost everything about what it feels like to work here.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">Teachers leave for reasons a principal doesn't control and stay for reasons a principal largely does: a place that feels safe, a leader who's one of them, recognition that's specific and real, a role they shape, and a workload someone protects. This path builds those in the order they tend to matter.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · Keeping Your Teachers</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">Safety Is Where Learning Begins<span class="rcode">B1</span></div><div class="rwhy">People don't stay where they can't speak freely.</div></div></div>
+        <div class="rstep" style="--c:var(--C)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Lead as One of Us<span class="rcode">C4</span></div><div class="rwhy">They stay for a leader they see as part of the work.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">Name What You Noticed<span class="rcode">B6</span></div><div class="rwhy">Specific recognition is the deposit they remember — and it's free.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">4</div><div class="rbody"><div class="rname">Shape the Work to the Person<span class="rcode">D1</span></div><div class="rwhy">A role that bends toward their strengths is a reason to stay.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">5</div><div class="rbody"><div class="rname">Subtract Before You Add<span class="rcode">D3</span></div><div class="rwhy">Protect their hours by naming what comes off the plate.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rnum">6</div><div class="rbody"><div class="rname">Help New Staff Feel They Belong<span class="rcode">B4</span></div><div class="rwhy">The newest teachers are the most at risk.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The edge</div><div class="et">Moves the reasons within your reach. It won't fix compensation or staffing formulas set above you — naming that openly is itself a deposit, because staff know the difference between a leader buffering them and one pretending the constraints aren't there.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+  <!-- ============ APPLIED 2 ============ -->
+  <div class="pairlabel">Applied 2 · burnout &amp; staff sustainability</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">burnout &amp; staff sustainability</div>
+      <div class="title">When the Staff Is Running on Empty</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">The exhaustion in the building has tipped past a hard season into something that worries you. You want to help without pretending you can fix what's structural — and without becoming the thing people have to manage.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">Burnout is an organizational condition, not a personal failing. It grows from specific mismatches: too much work, too little say, thin recognition, weak community, unfairness, and a gap between values and daily reality. A principal can't resolve all six, but a visible, recognition-giving leader is the buffer on several. This path works the ones you hold.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · Running on Empty</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--A)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">Your Mood Sets the Room<span class="rcode">A9</span></div><div class="rwhy">A depleted leader deepens a depleted staff — start here.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Subtract Before You Add<span class="rcode">D3</span></div><div class="rwhy">Address the workload mismatch by taking real things off the plate.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">Name What You Noticed<span class="rcode">B6</span></div><div class="rwhy">Recognition answers the reward mismatch that feeds cynicism.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">4</div><div class="rbody"><div class="rname">Hand Over a Real Decision<span class="rcode">D2</span></div><div class="rwhy">Restoring some control counters the helplessness at burnout's core.</div></div></div>
+        <div class="rstep" style="--c:var(--C)"><div class="rnum">5</div><div class="rbody"><div class="rname">Name What We Stand For<span class="rcode">C5</span></div><div class="rwhy">Reconnecting daily work to purpose closes the values gap.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The line you must hold</div><div class="et">A deck does not treat burnout. When exhaustion shades into something clinical, route the person to real care — your EAP, a counselor, a doctor — not a leadership practice. These cards lower the organizational load; they are not a substitute for support, and presenting them as one would do harm.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+  <!-- ============ APPLIED 3 ============ -->
+  <div class="pairlabel">Applied 3 · student behavior</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">student behavior</div>
+      <div class="title">When Behavior Is Pulling the Building Down</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">Disruptions are climbing, the same names keep reaching your office, and the staff is looking to you for a climate that holds.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">The deepest school-level research on behavior points past any single program to relational trust — the everyday respect, competence, personal regard, and integrity among adults and between adults and students. Schools high in relational trust were far likelier to improve. Behavior systems work best inside a climate of trust, and that climate is built by leadership.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · Behavior</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--C)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">Lead as One of Us<span class="rcode">C4</span></div><div class="rwhy">A climate of trust starts with whether the staff trusts the leader.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Safety Is Where Learning Begins<span class="rcode">B1</span></div><div class="rwhy">Adults who feel safe build classrooms where students do too.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">Listen to Understand First<span class="rcode">B5</span></div><div class="rwhy">The practice for the heated parent and the dysregulated student alike.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">4</div><div class="rbody"><div class="rname">Make It Safe to Speak Up<span class="rcode">B3</span></div><div class="rwhy">So problems reach you early, while there's time to act.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rnum">5</div><div class="rbody"><div class="rname">Name What You Noticed<span class="rcode">B6</span></div><div class="rwhy">Naming the behavior you want — in staff and students — grows more of it.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The edge</div><div class="et">This is the climate layer. It doesn't replace your behavior system, and it can't reach the drivers that live outside the building — trauma, instability, what a student carries from home. Pair it with your multi-tiered supports and your counselors, not in place of them.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+  <!-- ============ APPLIED 4 (changed) ============ -->
+  <div class="pairlabel">Applied 4 · student engagement <span style="color:#2a7d4f">(path updated)</span></div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">student engagement</div>
+      <div class="title">When Students Have Checked Out</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">Attendance in the lesson, not just the room. Students are present but disengaged, and you want to move it without owning a lever you don't actually hold.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">The strongest evidence on engagement runs through the teacher-student relationship — a meta-analysis across tens of thousands of students tied it firmly to engagement, with the effect growing in the upper grades. A principal doesn't teach the students. A principal develops, assigns, and supports the teachers who build those relationships, and sets the warm, structured climate from the top.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · Student Engagement</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--C)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">Shared Confidence Lifts Every Classroom<span class="rcode">C1</span></div><div class="rwhy">A staff that believes it can reach these students teaches like it.</div></div></div>
+        <div class="rstep" style="--c:var(--C)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Connect the Work to a Why<span class="rcode">C7</span></div><div class="rwhy">Meaning is what pulls discretionary effort toward a checked-out class.</div></div></div>
+        <div class="rstep" style="--c:var(--C)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">Open the Classroom Doors<span class="rcode">C3</span></div><div class="rwhy">Teachers learn relational practices from watching each other.</div></div></div>
+        <div class="rstep" style="--c:var(--C)"><div class="rline"></div><div class="rnum">4</div><div class="rbody"><div class="rname">Make the Win Visible<span class="rcode">C2</span></div><div class="rwhy">Name the cases where a relationship turned a student around.</div></div></div>
+        <div class="rstep" style="--c:var(--C)"><div class="rline"></div><div class="rnum">5</div><div class="rbody"><div class="rname">Borrow Confidence from a Near-Peer<span class="rcode">C6</span></div><div class="rwhy">A doubting teacher believes it after watching one like them do it.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rnum">6</div><div class="rbody"><div class="rname">Shape the Work to the Person<span class="rcode">D1</span></div><div class="rwhy">Teachers with energy left over have more of it for students.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The edge</div><div class="et">Leadership's path to engagement is indirect — two or three steps removed. This strengthens the teachers and the climate. It won't move engagement if the instruction itself is thin, so run it alongside real attention to curriculum and teaching quality, which carry the larger share.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+  <!-- ============ APPLIED 5 ============ -->
+  <div class="pairlabel">Applied 5 · family partnership</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">family partnership</div>
+      <div class="title">When Families Feel Far Away</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">The same families come to everything, and the ones you most want to reach you rarely see. You want partnership, not just attendance at conferences.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">The research is consistent that effective family engagement builds capacity on both sides, and that a principal's active support — beyond a written policy — is the strongest school-level predictor of whether real partnership takes root. Welcoming culture, proactive outreach, and staff who see families as assets are the levers leadership holds.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · Family Partnership</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">Listen to Understand First<span class="rcode">B5</span></div><div class="rwhy">Partnership begins with families feeling heard — especially those who expect not to be.</div></div></div>
+        <div class="rstep" style="--c:var(--C)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Lead as One of Us<span class="rcode">C4</span></div><div class="rwhy">Extend the “us” to include families as part of the school community.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">Name What You Noticed<span class="rcode">B6</span></div><div class="rwhy">Name families' contributions specifically, as you would a teacher's.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rnum">4</div><div class="rbody"><div class="rname">Hand Over a Real Decision<span class="rcode">D2</span></div><div class="rwhy">Real partnership means families with a genuine say in something that matters.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The edge</div><div class="et">Even strong outreach runs into barriers a principal doesn't control — work schedules, language, a family's own hard history with schools. Leadership can move engagement meaningfully but not erase those gaps. Name what you can shape, and bring district and community partners to the structural rest.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+  <!-- ============ APPLIED 6 (changed) ============ -->
+  <div class="pairlabel">Applied 6 · change fatigue <span style="color:#2a7d4f">(path updated)</span></div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">change fatigue</div>
+      <div class="title">Leading Change Without Wearing People Out</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">A new initiative is coming, or three are, and you can already feel the staff bracing. You want the change to land without breaking the people who have to carry it.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">School research on change fatigue found that what wears teachers down is rarely the content of a change — it's how it's implemented on top of everything else. The strongest buffers were trust in the principal, clear communication, and being involved early. This path builds the change on those three.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · Change Fatigue</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">Subtract Before You Add<span class="rcode">D3</span></div><div class="rwhy">Make room first, so the new thing replaces rather than piles on.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Trust Is an Account You Build<span class="rcode">B2</span></div><div class="rwhy">Spend down a full account, not an empty one, before a hard stretch.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">Repair When Trust Takes a Hit<span class="rcode">B8</span></div><div class="rwhy">Change creates ruptures; move toward them rather than let them sit.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">4</div><div class="rbody"><div class="rname">Autonomy Needs Guardrails<span class="rcode">D6</span></div><div class="rwhy">Give real say inside clear edges — early involvement lowers fatigue.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">5</div><div class="rbody"><div class="rname">Hand Over a Real Decision<span class="rcode">D2</span></div><div class="rwhy">Involvement in the change is one of the strongest buffers.</div></div></div>
+        <div class="rstep" style="--c:var(--E)"><div class="rnum">6</div><div class="rbody"><div class="rname">Hope Is a Plan, Not a Feeling<span class="rcode">E2</span></div><div class="rwhy">Show the routes through, so the change reads as doable not dreaded.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The edge</div><div class="et">Some change is handed to you from above, and you can't subtract a state mandate. What you can control is how it lands here — the buffering, the straight talk, the say you give people inside the parts that are open. That's where the fatigue is won or lost.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+  <!-- ============ APPLIED 7 (changed) ============ -->
+  <div class="pairlabel">Applied 7 · operating conditions <span style="color:#2a7d4f">(path updated)</span></div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">operating conditions</div>
+      <div class="title">When the ELA or Math Scores Will Not Move</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">The number has been flat for too long, and the pressure is real. You want to lead the conditions that let instruction work, without pretending leadership alone lifts a test score.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">Collective efficacy — a staff's shared confidence that together it can move the outcome — predicts achievement more strongly than poverty does. A flat number moves when the staff owns the goal and acts on the few weekly behaviors that drive it, not when the goal is handed down.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · Flat Scores</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--E)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">A Goal the Whole Staff Owns<span class="rcode">E9</span></div><div class="rwhy">Scores move when the staff owns the goal — not when it's handed down.</div></div></div>
+        <div class="rstep" style="--c:var(--E)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Focus Is What Moves Goals<span class="rcode">E1</span></div><div class="rwhy">Pick the one or two academic priorities and protect them.</div></div></div>
+        <div class="rstep" style="--c:var(--E)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">Track What You Can Control<span class="rcode">E3</span></div><div class="rwhy">Name the weekly teaching behaviors that drive the score, and act.</div></div></div>
+        <div class="rstep" style="--c:var(--C)"><div class="rline"></div><div class="rnum">4</div><div class="rbody"><div class="rname">Shared Confidence Lifts Every Classroom<span class="rcode">C1</span></div><div class="rwhy">A staff that believes it can move the number teaches differently.</div></div></div>
+        <div class="rstep" style="--c:var(--C)"><div class="rline"></div><div class="rnum">5</div><div class="rbody"><div class="rname">Make the Win Visible<span class="rcode">C2</span></div><div class="rwhy">Catch the early evidence it's working, and name its cause.</div></div></div>
+        <div class="rstep" style="--c:var(--E)"><div class="rnum">6</div><div class="rbody"><div class="rname">A Weekly Rhythm of Commitments<span class="rcode">E5</span></div><div class="rwhy">The cadence that keeps lead measures alive past week three.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The edge</div><div class="et">If the curriculum is weak or the instruction not yet strong, this path won't save the number on its own. It creates the conditions. The teaching does the lifting.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+  <!-- ============ APPLIED 8 ============ -->
+  <div class="pairlabel">Applied 8 · chronic absenteeism</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">chronic absenteeism</div>
+      <div class="title">When Too Many Seats Are Empty</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">A stubborn share of students is missing too much school, and the usual letters home are not moving it.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">Connection meaningfully reduces the absenteeism that comes from disengagement — students show up for a school they feel part of, and for the adults who notice when they're gone. The relational practices that hold teachers hold students too.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · Absenteeism</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--C)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">Lead as One of Us<span class="rcode">C4</span></div><div class="rwhy">Connection starts with a school students feel part of.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Help New Staff Feel They Belong<span class="rcode">B4</span></div><div class="rwhy">A stable, connected staff builds connected classrooms.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">Listen to Understand First<span class="rcode">B5</span></div><div class="rwhy">The re-entry conversation after an absence is relational, not punitive.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rnum">4</div><div class="rbody"><div class="rname">Name What You Noticed<span class="rcode">B6</span></div><div class="rwhy">“We noticed you were gone, we missed you” — recognition aimed at presence.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The edge</div><div class="et">Relational connection reduces the absenteeism that comes from disengagement. It has little power over absences driven by poverty and health without partners and resources you bring from outside. Name which kind you're facing, and match the response to it.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+  <!-- ============ APPLIED 9 ============ -->
+  <div class="pairlabel">Applied 9 · workforce &amp; life readiness</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">workforce &amp; life readiness</div>
+      <div class="title">Building Toward Life After School</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">You want students leaving ready for work and life, not only for the next test — and the adult culture of the building to model the very capacities you hope students carry out the door.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">The adult culture sets the model. Students learn ownership, goal-setting that survives a setback, and follow-through in a building where the adults visibly practice them. This path makes the building one that lives the capacities it hopes to graduate.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · Life Readiness</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">Hand Over a Real Decision<span class="rcode">D2</span></div><div class="rwhy">Students learn ownership in a building where adults practice it.</div></div></div>
+        <div class="rstep" style="--c:var(--E)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Hope Is a Plan, Not a Feeling<span class="rcode">E2</span></div><div class="rwhy">Model goal-setting that survives a setback — the core of resilience.</div></div></div>
+        <div class="rstep" style="--c:var(--E)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">A Weekly Rhythm of Commitments<span class="rcode">E5</span></div><div class="rwhy">The execution discipline that turns intention into follow-through.</div></div></div>
+        <div class="rstep" style="--c:var(--C)"><div class="rnum">4</div><div class="rbody"><div class="rname">Name What We Stand For<span class="rcode">C5</span></div><div class="rwhy">Name the capacities the school stands for, so they're explicit.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The edge</div><div class="et">The adult culture sets the model. The student-facing programs — the advisories, work-based learning, the readiness curriculum — do the direct teaching. This path makes the building one that practices what it hopes to graduate; it does not replace the readiness work itself.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+  <!-- ============ APPLIED 10 (changed) ============ -->
+  <div class="pairlabel">Applied 10 · staff conflict <span style="color:#2a7d4f">(path updated)</span></div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">staff conflict</div>
+      <div class="title">When the Staff Has Split Into Camps</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">The faculty has divided. Two groups stop sharing materials, meetings turn cold, and people say “those teachers” about colleagues down the hall. The presenting issue looks professional. The temperature is personal.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">A widely repeated piece of advice says arguing about the work is healthy. The research finds the opposite: disagreement about the task hurts a team about as much as personal friction, and in an ongoing staff the two are almost never separate. The way through is to rebuild the trust underneath before the surface fight — and to replace imagining the other side with the discipline of asking.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · Staff Split</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--F)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">The Conflict Is Not the Curriculum<span class="rcode">F1</span></div><div class="rwhy">Read the split correctly — the schedule fight stands in for lost trust.</div></div></div>
+        <div class="rstep" style="--c:var(--F)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Find the Interest Behind the Position<span class="rcode">F5</span></div><div class="rwhy">Two clashing positions often hide two compatible interests.</div></div></div>
+        <div class="rstep" style="--c:var(--F)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">Steelman Before You Argue<span class="rcode">F6</span></div><div class="rwhy">Each camp states the other's best case — heat drops, the real issue surfaces.</div></div></div>
+        <div class="rstep" style="--c:var(--B)"><div class="rline"></div><div class="rnum">4</div><div class="rbody"><div class="rname">Safety Is Where Learning Begins<span class="rcode">B1</span></div><div class="rwhy">Rebuild the floor of safety; task debate in a low-trust room makes both worse.</div></div></div>
+        <div class="rstep" style="--c:var(--F)"><div class="rline"></div><div class="rnum">5</div><div class="rbody"><div class="rname">Ask, Do Not Assume<span class="rcode">F2</span></div><div class="rwhy">Structured conversations where each camp asks and repeats back.</div></div></div>
+        <div class="rstep" style="--c:var(--C)"><div class="rnum">6</div><div class="rbody"><div class="rname">Name What We Stand For<span class="rcode">C5</span></div><div class="rwhy">Reconnect both camps to the purpose neither disagrees with — the kids.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The edge</div><div class="et">This path treats the trust underneath a divided staff — the layer a principal can actually move. It doesn't resolve a genuine substantive disagreement about practice that deserves a real decision. When the conflict is truly about the work, rebuild the trust first, then make the call openly and own it.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+  <!-- ============ APPLIED 11 (changed) ============ -->
+  <div class="pairlabel">Applied 11 · meeting effectiveness <span style="color:#2a7d4f">(path updated)</span></div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">meeting effectiveness</div>
+      <div class="title">When the Team Meets and Nothing Changes</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">The team meets often. Plans get made, heads nod, and a month later the same problems are on the agenda. The meetings feel busy and the building does not move.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">Two findings most leaders never hear: a group talking out loud generates fewer ideas than the same people writing in parallel, because only one speaks at a time and the first idea anchors the rest; and a plan feels strongest in the room where it's built — the worst place to spot what will sink it. Change how ideas get generated and plans tested, then hand the result to a cadence.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · Meetings</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--F)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">Write Before You Talk<span class="rcode">F3</span></div><div class="rwhy">Generate real options in parallel, not the loudest voice's first idea.</div></div></div>
+        <div class="rstep" style="--c:var(--F)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Run the Pre-Mortem<span class="rcode">F4</span></div><div class="rwhy">Stress-test the plan by imagining it already failed.</div></div></div>
+        <div class="rstep" style="--c:var(--F)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">Disagree and Commit<span class="rcode">F7</span></div><div class="rwhy">Protect real dissent, then close the decision so it actually moves.</div></div></div>
+        <div class="rstep" style="--c:var(--E)"><div class="rline"></div><div class="rnum">4</div><div class="rbody"><div class="rname">Track What You Can Control<span class="rcode">E3</span></div><div class="rwhy">Tie the plan to a few weekly lead measures.</div></div></div>
+        <div class="rstep" style="--c:var(--E)"><div class="rline"></div><div class="rnum">5</div><div class="rbody"><div class="rname">A Weekly Rhythm of Commitments<span class="rcode">E5</span></div><div class="rwhy">The cadence that carries the plan out of the meeting.</div></div></div>
+        <div class="rstep" style="--c:var(--E)"><div class="rnum">6</div><div class="rbody"><div class="rname">Monitor in the Open<span class="rcode">E6</span></div><div class="rwhy">Keep the number visible and reported, so the team sees movement.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The edge</div><div class="et">Better idea generation and a stress-tested plan raise the odds, not the certainty. A pre-mortem surfaces what to watch; it doesn't make the decision for you. The follow-through is still the leader's to protect, week after week.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+  <!-- ============ APPLIED 12 (changed) ============ -->
+  <div class="pairlabel">Applied 12 · the bottleneck principal <span style="color:#2a7d4f">(path updated)</span></div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg> Applied Leadership</div><span class="typepill">RECIPE</span></div>
+      <div class="cat">the bottleneck principal</div>
+      <div class="title">When Everything Routes Through You</div>
+      <div class="seclab">The problem</div>
+      <div class="problem">People wait outside your door for answers they could give themselves. Decisions stack up when you're out of the building. You're the most informed person in every room and the most tired one — and the school can't move faster than you can.</div>
+      <div class="seclab">Why this path</div>
+      <div class="why">The schools that improve spread leadership influence widely — to teams and teacher leaders — while the principal still holds real authority. Influence behaves like an infinite resource: the more those in formal roles give away, the more they end up with. Undoing a bottleneck is structural work, built over a year or two.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the path →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">Applied · The Bottleneck</div>
+      <div class="backtitle">The path</div>
+      <div class="inst-label">⌁ Follow the route</div>
+      <div class="route">
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">1</div><div class="rbody"><div class="rname">Share the Real Leadership<span class="rcode">D4</span></div><div class="rwhy">See the bottleneck as a structure to redesign, not a workload to outwork.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">2</div><div class="rbody"><div class="rname">Autonomy Needs Guardrails<span class="rcode">D6</span></div><div class="rwhy">Handoffs need clear edges so people can run without routing back.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">3</div><div class="rbody"><div class="rname">Hand Over a Real Decision<span class="rcode">D2</span></div><div class="rwhy">Move specific decisions to a team, authority written down so it's real.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">4</div><div class="rbody"><div class="rname">Subtract Before You Add<span class="rcode">D3</span></div><div class="rwhy">Clear room so the work you hand over isn't buried.</div></div></div>
+        <div class="rstep" style="--c:var(--D)"><div class="rline"></div><div class="rnum">5</div><div class="rbody"><div class="rname">Protect the Coaching<span class="rcode">D5</span></div><div class="rwhy">Build the support that lets others grow into the decisions.</div></div></div>
+        <div class="rstep" style="--c:var(--A)"><div class="rnum">6</div><div class="rbody"><div class="rname">Protect the Detachment<span class="rcode">A11</span></div><div class="rwhy">Model the boundary — a leader who never steps away stays the center.</div></div></div>
+      </div>
+      <div class="edge"><div class="el">The edge</div><div class="et">The school-specific evidence is correlational — 90 real schools, not a controlled trial — so treat distributed leadership as a well-supported design principle, not a guaranteed lever. The hard discipline: when a decision is genuinely theirs, you advise if asked and you do not override. Override once and the delegation collapses.</div></div>
+      <div class="rail"><div class="lim">◆ Leader in Me · FranklinCovey Education</div></div>
+    </div></div>
+  </div>
+
+</div>
+</body>
+</html>

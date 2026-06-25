@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family E — Goal Execution (9 cards)</title>
+<style>
+  :root{ --ink:#001B49; --ink-soft:#43536e; --paper:#fff; --line:#dfe3ea;
+         --fam:#C5532F; --fam-tint:#FBECE6; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef0f3;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:40px 24px 64px;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 6px;}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:820px;line-height:1.55;margin:0 0 26px;}
+  .pairlabel{width:100%;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:14px 0 2px;}
+  .pair{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:30px;align-items:flex-start;}
+  .card{width:355px;min-height:545px;background:var(--paper);border-radius:16px;box-shadow:0 6px 22px rgba(0,20,60,.13);overflow:hidden;display:flex;flex-direction:column;border:1px solid #e4e7ec;position:relative;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--fam);}
+  .pad{padding:20px 22px 16px;display:flex;flex-direction:column;height:100%;flex:1;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;}
+  .fam{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--fam);text-transform:uppercase;}
+  .glyph{width:21px;height:21px;flex:none;}
+  .typepill{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#fff;background:var(--fam);border-radius:5px;padding:3px 8px;}
+  .tagrow{margin-top:8px;display:flex;justify-content:flex-end;}
+  .tag{font-size:10.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:14px;padding:3px 9px;}
+  .motif{display:flex;align-items:center;justify-content:center;margin:14px 0 4px;}
+  .badge{width:66px;height:66px;border-radius:50%;background:var(--fam-tint);display:flex;align-items:center;justify-content:center;border:1px solid #f0d6cb;}
+  .badge svg{width:33px;height:33px;}
+  .kicker{font-style:italic;color:var(--ink-soft);font-size:13px;margin:6px 0 2px;}
+  .title{font-family:Georgia,serif;font-size:25px;line-height:1.12;margin:2px 0 10px;color:var(--ink);}
+  .hook{font-weight:700;font-size:14px;line-height:1.4;margin:0 0 9px;}
+  .research{font-size:12.2px;line-height:1.48;color:#2c3a52;margin:0;}
+  .flip{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);}
+  .flip .arrow{font-style:italic;color:var(--fam);font-weight:600;}
+  .backhead{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--fam);text-transform:uppercase;margin-top:4px;}
+  .backtitle{font-family:Georgia,serif;font-size:18px;color:var(--ink);margin:3px 0 12px;}
+  .instrument{background:var(--fam-tint);border:1px solid #f0d6cb;border-radius:11px;padding:14px;margin-bottom:13px;}
+  .inst-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--fam);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+  .beats{display:flex;flex-direction:column;gap:9px;margin-bottom:10px;}
+  .beat{display:flex;gap:9px;font-size:12px;line-height:1.42;}
+  .beat .bi{flex:none;width:18px;height:18px;margin-top:1px;color:var(--fam);}
+  .beat b{color:var(--ink);}
+  .rail{margin-top:auto;border-top:1px solid var(--line);padding-top:9px;font-size:10px;color:#7c879a;line-height:1.4;}
+  .rail .src{margin-bottom:4px;}
+  .rail .lim{color:var(--ink-soft);}
+  .rail .next{color:var(--fam);font-style:italic;font-weight:600;margin-top:4px;display:block;}
+  .askline{font-size:12px;font-weight:600;color:var(--ink);margin-top:11px;text-align:center;font-style:italic;}
+  .yourturn{font-size:12px;color:var(--ink);}
+  .yourturn b{color:var(--fam);}
+  .fillbox{display:inline-block;border-bottom:1.5px solid var(--fam);min-width:54px;}
+  /* sort/keep */
+  .stepscol{display:flex;flex-direction:column;gap:6px;}
+  .scard{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid #f0d6cb;border-radius:8px;padding:7px 10px;font-size:11.6px;}
+  .scard.keep{border-color:var(--fam);border-width:1.6px;}
+  .scard.park{opacity:.6;}
+  .kmark{flex:none;width:18px;height:18px;border-radius:5px;border:1.6px solid #d8c0b6;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;}
+  .scard.keep .kmark{background:var(--fam);border-color:var(--fam);}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+  .chip{font-size:11px;padding:3px 8px;border-radius:12px;background:#fff;border:1px solid #eccfc3;color:var(--ink);}
+  /* lead-lag & generic two box */
+  .twobox{display:flex;gap:9px;align-items:stretch;}
+  .bx{flex:1;background:#fff;border:1px solid #f0d6cb;border-radius:8px;padding:9px;font-size:11.5px;}
+  .bx.lag{opacity:.7;} .bx.lead{border-color:var(--fam);border-width:1.6px;}
+  .bxh{font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:5px;color:var(--fam);}
+  .bx.lag .bxh{color:#9a8278;}
+  .arrowbtw{display:flex;align-items:center;color:var(--fam);font-weight:800;font-size:16px;}
+  /* woop */
+  .woop{display:flex;flex-direction:column;gap:6px;}
+  .wrow{background:#fff;border:1px solid #f0d6cb;border-radius:8px;padding:7px 10px;font-size:11.6px;}
+  .wrow .wl{font-size:9.5px;font-weight:800;letter-spacing:.6px;color:var(--fam);text-transform:uppercase;}
+  .wrow.ob{border-color:var(--fam);border-width:2px;background:#fff;}
+  /* agenda flow */
+  .flow{display:flex;gap:6px;}
+  .fstep{flex:1;text-align:center;background:#fff;border:1px solid #f0d6cb;border-radius:8px;padding:8px 5px;font-size:10.3px;color:var(--ink);}
+  .fstep b{display:block;color:var(--fam);font-size:13px;margin-bottom:3px;}
+  .stamp{font-size:10.5px;text-align:center;color:var(--fam);font-weight:700;margin-top:9px;letter-spacing:.3px;}
+  /* canvas */
+  .canvas .goalrow{background:#fff;border:1.6px solid var(--fam);border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:9px;}
+  .canvas .goalrow b{color:var(--fam);font-size:10px;text-transform:uppercase;letter-spacing:.5px;display:block;}
+  .ownrow{display:flex;gap:7px;font-size:11px;padding:5px 0;border-top:1px dotted #ecd3c8;}
+  .ownrow:first-of-type{border-top:none;}
+  .ownrow .who{flex:none;width:96px;font-weight:600;color:var(--ink);}
+  .ownrow .part{flex:1;color:#5a4a44;}
+  .dots{margin-top:9px;font-size:11.5px;color:var(--ink);text-align:center;}
+  .dots .d{color:var(--fam);letter-spacing:2px;font-size:14px;}
+  /* streak */
+  .streak{display:flex;gap:3px;flex-wrap:wrap;}
+  .scell{width:13px;height:13px;border-radius:3px;background:#fff;border:1px solid #e3c8bd;}
+  .scell.on{background:var(--fam);border-color:var(--fam);}
+  .scell.miss{background:#f2e2db;}
+  .marks{display:flex;justify-content:space-between;font-size:10px;color:#9a8278;margin-top:5px;}
+  @media print{body{background:#fff;padding:0;}.card{box-shadow:none;page-break-inside:avoid;}}
+
+/* ===== PRINT-READY: open in Chrome, Cmd/Ctrl+P, Save as PDF, turn ON Background graphics ===== */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  @page{size:3.7in 6.3in;margin:0;}
+  html,body{background:#fff!important;padding:0!important;margin:0!important;}
+  .wrap{max-width:none!important;margin:0!important;padding:0!important;}
+  .wrap>h1,.sub,.legend,.pairlabel,.note{display:none!important;}
+  .pair{display:block!important;gap:0!important;margin:0!important;}
+  .card{width:3.7in!important;min-height:0!important;height:auto!important;margin:0 auto!important;
+        border:none!important;border-radius:0!important;box-shadow:none!important;
+        page-break-after:always!important;break-inside:avoid!important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Family E — Goal Execution</h1>
+  <p class="sub">Turn a goal set in August into a goal that moves by May. Nine cards — the new <b>A Goal the Whole Staff Owns</b> opens the family, because the mechanics that follow (focus, lead measures, scoreboards, cadence) only move a goal the staff already owns. Research leads each card; the Leader in Me line, including a nod to 4DX where it fits, rides the bottom rail.</p>
+
+  <!-- ===================================================== E9 (NEW, anchor) -->
+  <div class="pairlabel">E9 <span style="color:#2a7d4f">(new · opens the family)</span> — Concept · back = the ownership canvas</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="7"/><circle cx="12" cy="9" r="3" fill="var(--fam)" stroke="none"/><path d="M7 20a5 4 0 0 1 10 0"/></svg></span></div>
+      <div class="kicker">Whose goal is it, really?</div>
+      <div class="title">A Goal the Whole Staff Owns</div>
+      <div class="hook">A goal moves when it stops being the principal's goal handed down and becomes a system the whole staff believes in and has a role in.</div>
+      <div class="research">A staff's shared belief that, together, they can lift outcomes — collective efficacy — predicts student achievement more strongly than socioeconomic status, and tops the list of school influences. The route to that shared belief is shared ownership: goal-commitment research finds that commitment is what carries a hard goal, and people commit to a goal they helped shape and can see their role in. The mechanics on the cards that follow serve a goal the staff owns; they cannot manufacture one.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution · Concept</div>
+      <div class="backtitle">Build the canvas with them, not for them</div>
+      <div class="instrument canvas">
+        <div class="inst-label">▤ The ownership canvas</div>
+        <div class="goalrow"><b>Our one goal</b>Every K–2 reader at benchmark by May</div>
+        <div class="ownrow"><span class="who">K–2 teachers</span><span class="part">small-group reading · 2 sessions M/W</span></div>
+        <div class="ownrow"><span class="who">Specialists</span><span class="part">push-in during the literacy block</span></div>
+        <div class="ownrow"><span class="who">You</span><span class="part">protect the block · clear the obstacle</span></div>
+        <div class="ownrow"><span class="who" style="color:var(--fam)">Each person</span><span class="part"><span class="fillbox" style="min-width:150px"></span></span></div>
+        <div class="dots">Can we, together, move this? <span class="d">● ● ● ● ○</span></div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Fill the canvas together. A goal people helped shape — and can see their own square in — is one they carry when the year gets hard.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg><div><b>The difference.</b> Focus, lead measures, and scoreboards are how an owned goal moves. Run them on a goal no one owns and they become one more thing done <i>to</i> the staff.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Goddard, Hoy &amp; Woolfolk Hoy (2000), <i>Collective teacher efficacy. American Educational Research Journal, 37(2)</i>; with Locke &amp; Latham (2002), <i>American Psychologist, 57(9)</i> on goal commitment.</div><div class="lim">◆ Leader in Me: everyone plays a role in the goal · the foundation 4DX runs on</div><span class="next">Try next → Focus Is What Moves Goals</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== E1 -->
+  <div class="pairlabel">E1 — Concept · back = keep the vital few, park the rest</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18"/><path d="M6 10h12"/><path d="M10 16h4"/></svg></span></div>
+      <div class="kicker">Why fewer goals go further</div>
+      <div class="title">Focus Is What Moves Goals</div>
+      <div class="hook">A school aiming at ten priorities tends to move none. Naming the one or two that matter most is what finally creates movement.</div>
+      <div class="research">When people set out to improve something, researchers find a strong default: we add. A landmark set of studies showed people reliably miss subtractive solutions even when removing is the better choice. Schools feel this every spring, buried under well-meaning priorities competing for the same hours. The practice that creates progress is narrowing — choosing the wildly important few and giving everything else permission to wait.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution · Concept</div>
+      <div class="backtitle">Keep two. Park the rest without guilt.</div>
+      <div class="instrument">
+        <div class="inst-label">▣ The narrowing test</div>
+        <div class="stepscol">
+          <div class="scard keep"><span class="kmark">✓</span><div>Every K–2 reader at benchmark</div></div>
+          <div class="scard keep"><span class="kmark">✓</span><div>Staff retention through the year</div></div>
+          <div class="scard park"><span class="kmark"></span><div>New tardy policy</div></div>
+          <div class="scard park"><span class="kmark"></span><div>Refresh the hallway displays</div></div>
+          <div class="scard park"><span class="kmark"></span><div>Pilot the new software</div></div>
+        </div>
+        <div class="askline">“If we moved this and little else, would the year count?”</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Naming fewer goals is a gift to a tired staff — it keeps the bar high while making the work doable. Bring the team into the choosing so the focus is shared.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Your week fills the way a school's year does. Each morning, name the one thing that would make the day a win, and let it anchor the hours you control.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Adams, Converse, Hales &amp; Klotz (2021), <i>People systematically overlook subtractive changes. Nature, 592.</i></div><div class="lim">◆ Leader in Me: 4DX®, Discipline 1 — Focus on the Wildly Important Goal</div><span class="next">Try next → Hope Is a Plan, Not a Feeling</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== E2 -->
+  <div class="pairlabel">E2 — Concept · back = pathways map + agency fuel</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L10 11 L14 15 L20 5"/><circle cx="20" cy="5" r="2" fill="var(--fam)" stroke="none"/></svg></span></div>
+      <div class="kicker">Hope is something you can build</div>
+      <div class="title">Hope Is a Plan, Not a Feeling</div>
+      <div class="hook">Hope is not wishful thinking. In the research it is precise: knowing where you want to go, mapping real routes there, and believing you can walk them.</div>
+      <div class="research">Psychologist Rick Snyder measured hope and found two working parts. Pathways is the ability to see real routes to a goal, including a way around the inevitable roadblock. Agency is the belief that you can travel them. People high in this hope set harder goals and stay with them longer, because a setback reads as a detour, not a dead end. For a school facing a stubborn goal, this is the difference between a staff that keeps finding ways and one that concludes it cannot be done.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution · Concept</div>
+      <div class="backtitle">Two parts — strengthen whichever is thin</div>
+      <div class="instrument">
+        <div class="inst-label">⋔ Pathways &amp; agency</div>
+        <svg viewBox="0 0 300 92" style="width:100%;height:84px"><text x="6" y="14" font-size="10" fill="#9a8278">start</text><circle cx="20" cy="48" r="5" fill="var(--fam)"/><path d="M20 48 C70 20 120 22 160 26" fill="none" stroke="var(--fam)" stroke-width="2.4"/><path d="M20 48 C70 76 120 70 160 64" fill="none" stroke="var(--fam)" stroke-width="2" stroke-dasharray="4 3"/><line x1="92" y1="64" x2="104" y2="52" stroke="#a8674f" stroke-width="2"/><line x1="92" y1="52" x2="104" y2="64" stroke="#a8674f" stroke-width="2"/><text x="84" y="46" font-size="8.5" fill="#a8674f">obstacle</text><path d="M104 58 C130 50 150 48 168 45" fill="none" stroke="var(--fam)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="172" cy="40" r="6" fill="none" stroke="var(--fam)" stroke-width="2.4"/><circle cx="172" cy="40" r="2.4" fill="var(--fam)"/><text x="185" y="30" font-size="9.5" fill="#33476b" font-family="Georgia">the goal</text><text x="185" y="44" font-size="8.5" fill="#9a8278">more than one route</text></svg>
+        <div style="margin-top:9px;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--fam);font-weight:700">Agency — the belief you can walk it</div>
+        <div style="height:8px;border-radius:6px;background:#f2ded4;margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:62%;background:var(--fam)"></i></div>
+        <div class="askline" style="margin-top:9px">A plan with no belief stalls; belief with no plan burns out.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> When a goal feels stuck, rebuild the pathways out loud: “Here are three ways we could get there. If the first stalls, here's what we try next.” The alternate routes restore the belief.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> On hopeless-feeling weeks, check which part is missing. Usually it's pathways — name one concrete next step and the belief returns with the route.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Snyder et al. (1991), <i>The will and the ways. J. Personality &amp; Social Psychology, 60(4).</i></div><div class="lim">◆ Leader in Me: Habit 2, Begin With the End in Mind®; 4DX®, Discipline 1</div><span class="next">Try next → Track What You Can Control</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== E3 -->
+  <div class="pairlabel">E3 — Tool · back = lead drives lag</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⌖ once a goal is set</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-6M22 19V3" transform="translate(-1 0)"/></svg></span></div>
+      <div class="kicker">Use it once a goal is set</div>
+      <div class="title">Track What You Can Control</div>
+      <div class="hook">You cannot lift a test score by staring at it. You can do the few things that lift it — and those you can start tomorrow.</div>
+      <div class="research">Every goal has two kinds of measure. The lag measure is the result you want — April's scores — and by the time it moves, the work that moved it is already behind you. The lead measure is the handful of behaviors that drive it, the ones you can act on this week. Teams that track and act on a couple of well-chosen lead measures tend to reach the goal. Teams that only watch the lag measure tend to feel helpless in front of it.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution · Tool</div>
+      <div class="backtitle">Push what you can grab</div>
+      <div class="instrument">
+        <div class="inst-label">↔ Lead drives lag</div>
+        <div class="twobox">
+          <div class="bx lead"><div class="bxh">Lead — this week, yours</div># of small-group reading sessions held</div>
+          <div class="arrowbtw">→</div>
+          <div class="bx lag"><div class="bxh">Lag — April, can't grab</div>K–2 readers at benchmark</div>
+        </div>
+        <div class="yourturn" style="margin-top:11px"><b>Pick a lead measure that is both:</b> predictive (it would move the goal) <i>and</i> in your team's control (you can actually do it).</div>
+        <div class="askline">Push the lead. Let the lag follow.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Lead measures hand a team back its agency — they shift the daily conversation from a score no one can grab to actions everyone can. That shift alone changes a goal's mood.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. McChesney, Covey &amp; Huling (2012), <i>The 4 Disciplines of Execution</i>; consistent with Locke &amp; Latham (2002), <i>American Psychologist.</i></div><div class="lim">◆ Leader in Me: 4DX®, Discipline 2 — Act on the Lead Measures</div><span class="next">Try next → A Weekly Rhythm of Commitments</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== E4 -->
+  <div class="pairlabel">E4 — Tool · back = the WOOP worksheet</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⌖ when you want a goal to actually happen</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 1 4 10.5c-1 .9-1.5 1.6-1.7 2.5H9.7c-.2-.9-.7-1.6-1.7-2.5A6 6 0 0 1 12 3Z"/><path d="M9.5 19h5M10 21.5h4"/></svg></span></div>
+      <div class="kicker">Use it when you want a goal to actually happen</div>
+      <div class="title">WOOP It</div>
+      <div class="hook">Picturing the goal you want is not enough — on its own it can even sap the drive to chase it. Pairing the wish with the obstacle is what turns a hope into a plan.</div>
+      <div class="research">Gabriele Oettingen spent decades testing why some goals move and others stall. Pure positive imagining can drain motivation, because the mind treats the imagined win as partly achieved. What works is a four-step sequence: Wish, Outcome, Obstacle, Plan. The obstacle step is the one most people skip, and it is the one that does the work.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution · Tool</div>
+      <div class="backtitle">Four steps — the obstacle does the work</div>
+      <div class="instrument">
+        <div class="inst-label">▦ Run the WOOP</div>
+        <div class="woop">
+          <div class="wrow"><span class="wl">W · Wish</span><div>one meaningful goal for the week or term</div></div>
+          <div class="wrow"><span class="wl">O · Outcome</span><div>picture the best result — feel it</div></div>
+          <div class="wrow ob"><span class="wl">O · Obstacle</span><div>the real thing <i>inside you</i> that gets in the way — the habit or fear, not the district</div></div>
+          <div class="wrow"><span class="wl">P · Plan</span><div>“If [obstacle] shows up, then I will [action].”</div></div>
+        </div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Walk a team through WOOP on a shared goal. The obstacle conversation surfaces the real barriers early, while there is still time to plan around them.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg><div><b>Why it works.</b> Facing what stands in the way separates a plan from a daydream — you decide what to do before the moment of resistance arrives.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Oettingen (2014), <i>Rethinking Positive Thinking</i> — mental contrasting with implementation intentions (MCII).</div><div class="lim">◆ Leader in Me: Habit 2, Begin With the End in Mind®</div><span class="next">Try next → A Weekly Rhythm of Commitments</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== E5 -->
+  <div class="pairlabel">E5 — Practice · back = the standing agenda</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution</div><span class="typepill">PRACTICE</span></div>
+      <div class="tagrow"><span class="tag">↻ weekly · 15–20 min, same day</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14l2 2 4-4"/></svg></span></div>
+      <div class="kicker">A short, standing team rhythm</div>
+      <div class="title">A Weekly Rhythm of Commitments</div>
+      <div class="hook">A goal with no regular check-in fades into the noise of the week. A short, standing rhythm is what keeps it alive.</div>
+      <div class="research">People who spell out exactly when, where, and how they will act — an if-then plan instead of a vague intention — follow through far more reliably, across hundreds of studies. A weekly rhythm builds that habit into a team: each person names one specific commitment, reports on last week's, and the group clears the obstacles in each other's way. Short and the same every time — that steadiness is what makes it work.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the rhythm →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution · Practice</div>
+      <div class="backtitle">Same four beats, every week</div>
+      <div class="instrument">
+        <div class="inst-label">↻ The standing agenda</div>
+        <div class="flow">
+          <div class="fstep"><b>1</b>report last week's commitment — done or not</div>
+          <div class="fstep"><b>2</b>name this week's — when, where, how</div>
+          <div class="fstep"><b>3</b>clear each other's obstacles</div>
+          <div class="fstep"><b>4</b>glance at the scoreboard</div>
+        </div>
+        <div class="stamp">SAME DAY · SAME FORMAT · 15–20 MIN</div>
+        <div class="askline">“Two small-group sessions, Tue &amp; Thu a.m.” &gt; “I'll do more small groups.”</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Works for your leadership team and grade teams alike. The commitments are theirs to choose — which is what gives the meeting its energy.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Bring your own weekly commitment to the table too. A staff watches whether the leader does the thing they ask of everyone else.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Gollwitzer &amp; Sheeran (2006), <i>Implementation intentions: A meta-analysis. Adv. Exp. Social Psych., 38</i> (94 tests, d = 0.65).</div><div class="lim">◆ Leader in Me: 4DX®, Discipline 4 — Create a Cadence of Accountability</div><span class="next">Try next → Make the Win Visible</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== E6 -->
+  <div class="pairlabel">E6 — Practice · back = the open scoreboard</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution</div><span class="typepill">PRACTICE</span></div>
+      <div class="tagrow"><span class="tag">↻ weekly · in the open</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 14V9M12 14V7M17 14v-3"/><path d="M8 21h8M12 17v4"/></svg></span></div>
+      <div class="kicker">How a goal set in August moves by May</div>
+      <div class="title">Monitor in the Open</div>
+      <div class="hook">The goal gets set in the fall and revisited in the spring, by which point the year is gone. What moves a goal is how often, how visibly, and how openly the team watches it move.</div>
+      <div class="research">Harkin and colleagues pooled 138 randomized studies and nearly 20,000 people: monitoring progress does help you reach a goal, at a meaningful size — and the effect grew when progress was checked <i>frequently</i>, <i>physically recorded</i>, and <i>reported to others</i>. The once-a-year review captures almost none of the available effect. The watching is the work.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the practices →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution · Practice</div>
+      <div class="backtitle">Three conditions that amplify the effect</div>
+      <div class="instrument">
+        <div class="inst-label">▥ The scoreboard</div>
+        <svg viewBox="0 0 280 80" style="width:100%;height:74px"><line x1="10" y1="68" x2="270" y2="68" stroke="#e3c8bd" stroke-width="1"/><rect x="24" y="52" width="20" height="16" fill="var(--fam)" opacity=".55"/><rect x="64" y="44" width="20" height="24" fill="var(--fam)" opacity=".65"/><rect x="104" y="38" width="20" height="30" fill="var(--fam)" opacity=".75"/><rect x="144" y="28" width="20" height="40" fill="var(--fam)" opacity=".85"/><rect x="184" y="20" width="20" height="48" fill="var(--fam)"/><rect x="224" y="12" width="20" height="56" fill="var(--fam)"/><text x="250" y="14" font-size="9" fill="#33476b" font-family="Georgia">↑</text></svg>
+        <div class="chips"><span class="chip">✓ checked frequently</span><span class="chip">✓ recorded &amp; visible</span><span class="chip">✓ reported out loud</span></div>
+        <div class="askline">A weekly number this week's work moves — not the spring test.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> The open part only helps inside a safe room. If naming a flat number feels like exposure to blame, people hide or game it. Build the safety first.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Pick one indicator, record it where you'll see it daily, and tell one trusted colleague your number each week. The same mechanism that moves a team moves a leader.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Harkin et al. (2016), <i>Does monitoring goal progress promote goal attainment? Psychological Bulletin, 142(2)</i> — d+ = 0.40, 138 studies, N = 19,951.</div><div class="lim">◆ Leader in Me: 4DX®, Discipline 3 — Keep a Compelling Scoreboard</div><span class="next">Try next → If-Then Beats Willpower</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== E7 -->
+  <div class="pairlabel">E7 — Tool · back = the if-then builder</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⌖ when a good intention keeps not happening</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h6l3 5"/><path d="M14 12h5"/><path d="M16 9l3 3-3 3"/><circle cx="5" cy="7" r="1.6" fill="var(--fam)" stroke="none"/></svg></span></div>
+      <div class="kicker">Use it when a good intention keeps not happening</div>
+      <div class="title">If-Then Beats Willpower</div>
+      <div class="hook">People do not fail their goals for lack of wanting them. They fail in the small moment when the goal meets a busy day. An if-then plan settles that moment in advance.</div>
+      <div class="research">Gollwitzer and Sheeran combined 94 studies on the implementation intention — a plan shaped “if this situation happens, then I will do that.” Adding one raised follow-through by a medium-to-large margin. The reason is mechanical: the plan hands the trigger to a cue in the environment, so when the cue appears the behavior fires on its own, without the in-the-moment debate willpower usually loses.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution · Tool</div>
+      <div class="backtitle">Write the sentence that runs itself</div>
+      <div class="instrument">
+        <div class="inst-label">⚙ The if-then builder</div>
+        <div style="background:#fff;border:1px solid #f0d6cb;border-radius:9px;padding:12px;font-size:13px;line-height:1.7">
+          <span style="font-weight:800;color:var(--fam)">WHEN</span> <span class="fillbox" style="min-width:150px">the Monday bell rings</span> <span style="color:#9a8278">(a concrete recurring cue)</span><br>
+          <span style="font-weight:800;color:var(--fam)">THEN I will</span> <span class="fillbox" style="min-width:150px">review the data board</span> <span style="color:#9a8278">(one small, specific action)</span>
+        </div>
+        <div class="askline">Post it where the cue happens.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Close every goal conversation by co-writing one if-then plan. Two minutes — the difference between a goal they agreed to and one that survives contact with a Tuesday.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>One caveat.</b> The plan accelerates an intention; it does not create one. Point it at a goal genuinely held — it will not help the unmotivated.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Gollwitzer &amp; Sheeran (2006), <i>Adv. Exp. Social Psychology, 38</i> — d = 0.65 across 94 studies; effect depends on genuine commitment.</div><div class="lim">◆ Leader in Me: Habit 1, the space between stimulus and response; Habit 3</div><span class="next">Try next → Wire It to a Cue</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===================================================== E8 -->
+  <div class="pairlabel">E8 — Tool · back = the streak &amp; the plateau</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⌖ when a new practice keeps fading after launch</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--fam)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/><circle cx="12" cy="12" r="3.4"/></svg></span></div>
+      <div class="kicker">Use it when a new practice keeps fading after the launch</div>
+      <div class="title">Wire It to a Cue</div>
+      <div class="hook">A new practice starts with energy, holds two weeks, and fades around week three. The fix is to stop relying on remembering and tie it to something that already happens every day.</div>
+      <div class="research">Phillippa Lally ran the first real-world study of how habits form. Ninety-six people repeated a daily behavior in the same context until it became automatic. Two findings matter: automatic took a median of about 66 days — far past the 21-day myth — and missing a single day did not break the habit. The active ingredient was not motivation; it was repeating the behavior after the same cue until the cue alone set it off.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg> Goal Execution · Tool</div>
+      <div class="backtitle">Attach it · protect the streak · ride the plateau</div>
+      <div class="instrument">
+        <div class="inst-label">▦ Build the habit</div>
+        <div style="background:#fff;border:1px solid #f0d6cb;border-radius:9px;padding:9px 11px;font-size:12px;margin-bottom:10px">After <span class="fillbox" style="min-width:90px">the morning bell</span> <span style="color:#9a8278">(already happens daily)</span>, we will <span class="fillbox" style="min-width:90px">post one number</span>.</div>
+        <div class="streak">
+          <span class="scell on"></span><span class="scell on"></span><span class="scell on"></span><span class="scell on"></span><span class="scell on"></span><span class="scell miss"></span><span class="scell on"></span><span class="scell on"></span><span class="scell on"></span><span class="scell on"></span><span class="scell on"></span><span class="scell on"></span><span class="scell on"></span><span class="scell on"></span><span class="scell"></span><span class="scell"></span><span class="scell"></span><span class="scell"></span><span class="scell"></span><span class="scell"></span>
+        </div>
+        <div class="marks"><span>day 21 — the myth</span><span>~day 66 — automatic</span></div>
+        <div class="askline">One miss is not failure. Weeks 3–5 feel flat — that's the plateau, not a verdict.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Every change you ask for should arrive already attached to a cue. A practice on a to-do list stays drainable; one tied to the morning bell starts running itself.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>The limit.</b> This study tracked simple personal behaviors; a complex professional practice takes longer. Use 66 days as a rough scale, not a promise.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Lally et al. (2010), <i>How are habits formed. European Journal of Social Psychology, 40(6)</i> — median 66 days; one missed day did not derail it.</div><div class="lim">◆ Leader in Me: Habit 3, Put First Things First®; 4DX®, Discipline 4</div><span class="next">Try next → A Weekly Rhythm of Commitments</span></div>
+    </div></div>
+  </div>
+
+</div>
+</body>
+</html>

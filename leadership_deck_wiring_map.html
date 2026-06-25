@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership Deck — Threading &amp; Recipe Wiring (49 cards)</title>
+<style>
+  :root{
+    --ink:#001B49; --ink-soft:#43536e; --line:#e2e6ec; --paper:#fff;
+    --A:#1F7A8C; --B:#3E8E5A; --C:#C9971F; --D:#7A5AA6; --E:#C5532F; --F:#2D6CB5;
+    --add:#2a7d4f;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef0f3;color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased;padding:38px 22px 70px;line-height:1.5;}
+  .wrap{max-width:1020px;margin:0 auto;}
+  h1{font-family:Georgia,serif;font-size:28px;margin:0 0 4px;}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:830px;margin:0 0 22px;}
+  h2{font-family:Georgia,serif;font-size:20px;margin:30px 0 12px;}
+  .key{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-soft);margin-bottom:20px;}
+  .key span{display:flex;align-items:center;gap:6px;}
+  .nw{font-size:9.5px;font-weight:700;color:#fff;background:var(--add);border-radius:4px;padding:1px 6px;}
+  .ch{font-size:9.5px;font-weight:700;color:#fff;background:var(--E);border-radius:4px;padding:1px 6px;}
+
+  .fam{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:13px;}
+  .fh{padding:10px 16px;color:#fff;font-family:Georgia,serif;font-size:16px;}
+  .fh small{font-family:-apple-system,sans-serif;font-size:11.5px;opacity:.92;font-style:italic;}
+  .fb{padding:8px 16px 13px;}
+  .thread{font-size:13px;padding:7px 0;border-top:1px solid #f0f2f5;}
+  .thread:first-child{border-top:none;}
+  .thread .arr{color:#b6bdc9;margin:0 5px;}
+  .nn{font-weight:600;color:var(--add);}
+  .ex{color:var(--ink);}
+  .note{color:var(--ink-soft);font-size:12px;margin-top:5px;}
+
+  .rec{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:10px;}
+  .rec.changed{border-left:4px solid var(--add);}
+  .rec.same{opacity:.72;}
+  .rec .rt{font-weight:600;font-size:13.5px;margin-bottom:4px;}
+  .rec .steps{font-size:12.8px;color:var(--ink-soft);}
+  .rec .steps b{color:var(--add);}
+  .rec .why{font-size:11.5px;color:#8b94a6;font-style:italic;margin-top:4px;}
+
+  .panel{background:#fff;border:1px solid var(--line);border-left:4px solid var(--E);border-radius:10px;padding:13px 16px;margin:14px 0;}
+  .panel h3{margin:0 0 7px;font-size:12.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-soft);}
+  .panel ul{margin:0;padding-left:18px;font-size:13px;} .panel li{margin-bottom:5px;}
+  @media print{body{background:#fff;padding:0;}.fam,.rec,.panel{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Threading &amp; recipe wiring <span style="font-size:14px;color:#8b94a6">· 49 cards, all pointers resolve</span></h1>
+  <p class="sub">Where each new card slots into the “Try next” threads, and which of the 12 Applied recipes gain a seat. The rule: a new card only enters a thread or recipe where it genuinely strengthens it — no padding. Codes are appended (A12, B8…) so existing numbering is untouched; threads, not numbers, carry the reader.</p>
+  <div class="key">
+    <span><span class="nw">NEW</span> added card</span>
+    <span><span class="ch">SEAT</span> existing thread-only card given a recipe seat</span>
+    <span><span class="arr" style="color:#b6bdc9">→</span> “Try next” link</span>
+  </div>
+
+  <h2>1 · New cards woven into the threads</h2>
+
+  <div class="fam"><div class="fh" style="background:var(--A)">A · Leading Yourself <small>+ Talk to Yourself by Name (A12)</small></div>
+    <div class="fb">
+      <div class="thread"><span class="ex">Name It to Tame It (A4)</span> <span class="arr">→</span> <span class="nn">Talk to Yourself by Name (A12)</span> <span class="arr">→</span> <span class="ex">The Cyclic Sigh (A5)</span></div>
+      <div class="note">Inserts cleanly between the labeling move and the body reset: label the feeling → gain distance from it → settle the body. A4's old “Try next” (Cyclic Sigh) re-points through the new card.</div>
+    </div>
+  </div>
+
+  <div class="fam"><div class="fh" style="background:var(--B)">B · Safety &amp; Trust <small>+ Repair When Trust Takes a Hit (B8); “Go First” folded into B3</small></div>
+    <div class="fb">
+      <div class="thread"><span class="ex">Trust Is an Account You Build (B2)</span> <span class="arr">→</span> <span class="nn">Repair When Trust Takes a Hit (B8)</span> <span class="arr">→</span> <span class="ex">Listen to Understand First (B5)</span></div>
+      <div class="note">Repair is what you do after a withdrawal, so it follows the trust-account concept; and repair begins with listening, so it hands off to B5.</div>
+    </div>
+  </div>
+
+  <div class="fam"><div class="fh" style="background:var(--C)">C · Conviction &amp; Cohesion <small>C1 → “Shared Vision Lifts Every Classroom”; + Borrow Confidence (C6), Connect the Work to a Why (C7)</small></div>
+    <div class="fb">
+      <div class="thread"><span class="ex">Shared Vision Lifts Every Classroom (C1)</span> <span class="arr">→</span> <span class="nn">Borrow Confidence from a Near-Peer (C6)</span> <span class="arr">→</span> <span class="ex">Make the Win Visible (C2)</span></div>
+      <div class="thread"><span class="ex">Name What We Stand For (C5)</span> <span class="arr">→</span> <span class="nn">Connect the Work to a Why (C7)</span> <span class="arr">→</span> <span class="ex">A Goal the Whole Staff Owns (E9)</span></div>
+      <div class="note">C6 gives the vision concept a concrete efficacy move. C7 bridges <i>vision → execution</i> across families — the natural seam into E.</div>
+    </div>
+  </div>
+
+  <div class="fam"><div class="fh" style="background:var(--D)">D · Ownership <small>+ Autonomy Needs Guardrails (D6)</small></div>
+    <div class="fb">
+      <div class="thread"><span class="ex">Shape the Work to the Person (D1)</span> <span class="arr">→</span> <span class="nn">Autonomy Needs Guardrails (D6)</span> <span class="arr">→</span> <span class="ex">Hand Over a Real Decision (D2)</span></div>
+      <div class="note">The concept (autonomy <i>within</i> guardrails) sits just before the act of handing over a decision.</div>
+    </div>
+  </div>
+
+  <div class="fam"><div class="fh" style="background:var(--E)">E · Goal Execution <small>+ A Goal the Whole Staff Owns (E9) — anchors the family</small></div>
+    <div class="fb">
+      <div class="thread"><span class="nn">A Goal the Whole Staff Owns (E9)</span> <span class="arr">→</span> <span class="ex">Focus Is What Moves Goals (E1)</span> <span class="arr">→</span> <span class="ex">Hope Is a Plan, Not a Feeling (E2)</span></div>
+      <div class="note">The culture concept opens the family: <i>first</i> the goal is shared and owned, <i>then</i> focus and the mechanics. Mechanics serve ownership, not the reverse.</div>
+    </div>
+  </div>
+
+  <div class="fam"><div class="fh" style="background:var(--F)">F · Collaboration &amp; Conflict <small>renamed; + Find the Interest (F5), Steelman (F6), Disagree and Commit (F7)</small></div>
+    <div class="fb">
+      <div class="thread"><span class="ex">The Conflict Is Not the Curriculum (F1)</span> <span class="arr">→</span> <span class="nn">Find the Interest Behind the Position (F5)</span> <span class="arr">→</span> <span class="nn">Steelman Before You Argue (F6)</span> <span class="arr">→</span> <span class="ex">Ask, Do Not Assume (F2)</span></div>
+      <div class="thread"><span class="ex">Run the Pre-Mortem (F4)</span> <span class="arr">→</span> <span class="nn">Disagree and Commit (F7)</span> <span class="ex">(closes the family — decisions that actually move)</span></div>
+      <div class="note">The conflict concept now flows into two real tools (get under the position, then steelman it) before the existing practices. Disagree and Commit caps the decision arc.</div>
+    </div>
+  </div>
+
+  <h2>2 · Recipe seats — the 12 Applied paths</h2>
+  <p class="sub" style="margin-top:-4px">Six recipes gain a new-card seat; six stay as they are. New inserts in green.</p>
+
+  <div class="rec changed"><div class="rt">Applied 7 · When the ELA or Math Scores Will Not Move</div>
+    <div class="steps"><b>A Goal the Whole Staff Owns (E9) →</b> Focus Is What Moves Goals (E1) → Track What You Can Control (E3) → Shared Vision (C1) → Make the Win Visible (C2) → A Weekly Rhythm of Commitments (E5) <b>· + If-Then Beats Willpower (E7) seat</b></div>
+    <div class="why">The differentiator leads: scores move when the staff owns the goal, not when it's handed down. Gives the thread-only E7 a home.</div>
+  </div>
+
+  <div class="rec changed"><div class="rt">Applied 10 · When the Staff Has Split Into Camps</div>
+    <div class="steps">The Conflict Is Not the Curriculum (F1) → <b>Find the Interest Behind the Position (F5) → Steelman Before You Argue (F6) →</b> Safety Is Where Learning Begins (B1) → Ask, Do Not Assume (F2) → Name What We Stand For (C5)</div>
+    <div class="why">The two new conflict tools are exactly what this path was missing.</div>
+  </div>
+
+  <div class="rec changed"><div class="rt">Applied 11 · When the Team Meets and Nothing Changes</div>
+    <div class="steps">Write Before You Talk (F3) → Run the Pre-Mortem (F4) → <b>Disagree and Commit (F7) →</b> Track What You Can Control (E3) → A Weekly Rhythm of Commitments (E5) → Monitor in the Open (E6)</div>
+    <div class="why">Adds the decision-closing move so meetings end committed, not just adjourned.</div>
+  </div>
+
+  <div class="rec changed"><div class="rt">Applied 6 · Leading Change Without Wearing People Out</div>
+    <div class="steps">Subtract Before You Add (D3) → Trust Is an Account You Build (B2) → <b>Repair When Trust Takes a Hit (B8) →</b> <b>Autonomy Needs Guardrails (D6) →</b> Hand Over a Real Decision (D2) → Hope Is a Plan (E2) <b>· + WOOP It (E4) seat</b></div>
+    <div class="why">Change creates ruptures (repair) and resistance (autonomy with guardrails); WOOP fits change-goal planning.</div>
+  </div>
+
+  <div class="rec changed"><div class="rt">Applied 4 · When Students Have Checked Out</div>
+    <div class="steps">Shared Vision (C1) → <b>Connect the Work to a Why (C7) →</b> Open the Classroom Doors (C3) → Make the Win Visible (C2) → <b>Borrow Confidence from a Near-Peer (C6) →</b> Shape the Work to the Person (D1)</div>
+    <div class="why">Meaning + near-peer confidence are the engagement levers this Vision-heavy path now carries.</div>
+  </div>
+
+  <div class="rec changed"><div class="rt">Applied 12 · When Everything Routes Through You</div>
+    <div class="steps">Share the Real Leadership (D4) → <b>Autonomy Needs Guardrails (D6) →</b> Hand Over a Real Decision (D2) → Subtract Before You Add (D3) → Protect the Coaching (D5) → Protect the Detachment (A11)</div>
+    <div class="why">The bottleneck breaks when handoffs have guardrails, so people can run without routing back.</div>
+  </div>
+
+  <div class="rec same"><div class="rt">Unchanged — Applied 1, 2, 3, 5, 8, 9</div>
+    <div class="steps">Keeping Your Teachers · Running on Empty · Behavior · Families Far Away · Empty Seats · Life After School. Each still resolves fully; optional seats (e.g., Connect the Work to a Why in #9) noted for the build but not forced.</div>
+  </div>
+
+  <div class="panel">
+    <h3>Result</h3>
+    <ul>
+      <li><b>Every “Try next” and every recipe step resolves</b> against the 49-card set. No dangling pointers.</li>
+      <li><b>Family F</b> is now a real arc: concept → interest → steelman → practices → commit.</li>
+      <li><b>Two thread-only cards (WOOP It, If-Then)</b> finally earn recipe seats.</li>
+      <li>Ready for the <b>design build</b> — content-shaped backs + the visual system across the deck, starting with A Goal the Whole Staff Owns or the full Leading Yourself family.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family A — Leading Yourself (12 cards)</title>
+<style>
+  :root{
+    --ink:#001B49; --ink-soft:#43536e; --paper:#fff; --line:#dfe3ea;
+    --famA:#1F7A8C; --famA-tint:#E8F2F4;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef0f3;color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased;padding:40px 24px 64px;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 6px;}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:820px;line-height:1.55;margin:0 0 26px;}
+  .pairlabel{width:100%;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:14px 0 2px;}
+  .pair{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:30px;align-items:flex-start;}
+
+  .card{width:355px;min-height:545px;background:var(--paper);border-radius:16px;
+        box-shadow:0 6px 22px rgba(0,20,60,.13);overflow:hidden;display:flex;flex-direction:column;
+        border:1px solid #e4e7ec;position:relative;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--famA);}
+  .pad{padding:20px 22px 16px;display:flex;flex-direction:column;height:100%;flex:1;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;}
+  .fam{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--famA);text-transform:uppercase;}
+  .glyph{width:22px;height:22px;flex:none;}
+  .typepill{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#fff;background:var(--famA);border-radius:5px;padding:3px 8px;}
+  .tagrow{margin-top:8px;display:flex;justify-content:flex-end;}
+  .tag{font-size:10.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:14px;padding:3px 9px;}
+  .motif{display:flex;align-items:center;justify-content:center;margin:14px 0 4px;}
+  .badge{width:66px;height:66px;border-radius:50%;background:var(--famA-tint);display:flex;align-items:center;justify-content:center;border:1px solid #dbe9eb;}
+  .badge svg{width:33px;height:33px;}
+  .kicker{font-style:italic;color:var(--ink-soft);font-size:13px;margin:6px 0 2px;}
+  .title{font-family:Georgia,serif;font-size:25px;line-height:1.12;margin:2px 0 10px;color:var(--ink);}
+  .hook{font-weight:700;font-size:14px;line-height:1.4;margin:0 0 9px;}
+  .research{font-size:12.4px;line-height:1.5;color:#2c3a52;margin:0;}
+  .flip{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);}
+  .flip .arrow{font-style:italic;color:var(--famA);font-weight:600;}
+
+  .backhead{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--famA);text-transform:uppercase;margin-top:4px;}
+  .backtitle{font-family:Georgia,serif;font-size:18px;color:var(--ink);margin:3px 0 12px;}
+  .instrument{background:var(--famA-tint);border:1px solid #d6e3e6;border-radius:11px;padding:14px;margin-bottom:13px;}
+  .inst-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--famA);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+
+  .beats{display:flex;flex-direction:column;gap:9px;margin-bottom:10px;}
+  .beat{display:flex;gap:9px;font-size:12px;line-height:1.42;}
+  .beat .bi{flex:none;width:18px;height:18px;margin-top:1px;color:var(--famA);}
+  .beat b{color:var(--ink);}
+  .rail{margin-top:auto;border-top:1px solid var(--line);padding-top:9px;font-size:10px;color:#7c879a;line-height:1.4;}
+  .rail .src{margin-bottom:4px;}
+  .rail .lim{color:var(--ink-soft);}
+  .rail .next{color:var(--famA);font-style:italic;font-weight:600;margin-top:4px;display:block;}
+
+  /* shared instrument bits */
+  .twocol{display:flex;gap:9px;}
+  .col{flex:1;background:#fff;border:1px solid #d6e3e6;border-radius:8px;padding:9px;}
+  .col.hot{border-color:#e4c3b6;} .col.cool{border-color:var(--famA);}
+  .colh{font-size:10px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:7px;}
+  .col.hot .colh{color:#a8674f;} .col.cool .colh{color:var(--famA);}
+  .line{font-size:11.5px;color:#3a4760;padding:4px 0;border-top:1px dotted #e1e8ea;}
+  .line:first-of-type{border-top:none;}
+  .yourturn{font-size:12px;color:var(--ink);margin-top:11px;}
+  .yourturn b{color:var(--famA);}
+  .fillbox{display:inline-block;border-bottom:1.5px solid var(--famA);min-width:54px;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+  .chip{font-size:11px;padding:3px 8px;border-radius:12px;background:#fff;border:1px solid #cbe0e4;color:var(--ink);}
+  .askline{font-size:12px;font-weight:600;color:var(--ink);margin-top:11px;text-align:center;font-style:italic;}
+
+  /* window band */
+  .band{display:flex;flex-direction:column;border-radius:9px;overflow:hidden;border:1px solid #cdd9dc;}
+  .zone{padding:8px 11px;font-size:11.5px;}
+  .zone.edge{background:#f4ece8;color:#8a6a5c;} .zone.win{background:var(--famA);color:#fff;font-weight:600;}
+  .zone .zt{font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px;display:block;}
+
+  /* steps flow */
+  .flow{display:flex;gap:6px;}
+  .fstep{flex:1;text-align:center;background:#fff;border:1px solid #d6e3e6;border-radius:8px;padding:8px 5px;font-size:10.5px;color:var(--ink);}
+  .fstep b{display:block;color:var(--famA);font-size:13px;margin-bottom:3px;}
+  .stepscol{display:flex;flex-direction:column;gap:7px;}
+  .scard{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #d6e3e6;border-radius:8px;padding:8px 10px;font-size:11.5px;}
+  .sn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--famA);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .scard b{color:var(--ink);}
+
+  /* day timeline */
+  .timeline{position:relative;height:46px;margin:6px 4px 2px;}
+  .tl-line{position:absolute;top:24px;left:0;right:0;height:3px;background:#cddde0;border-radius:3px;}
+  .stop{position:absolute;top:17px;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--famA);}
+  .stop.big{width:22px;height:22px;top:14px;background:var(--famA);}
+  .tl-ends{display:flex;justify-content:space-between;font-size:10px;color:#6b7e86;margin-top:2px;}
+
+  /* ripple */
+  .ripple svg{width:100%;height:104px;display:block;}
+
+  /* switch */
+  .switch{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d6e3e6;border-radius:9px;padding:10px 12px;margin-bottom:9px;}
+  .sw{flex:none;width:42px;height:23px;border-radius:13px;background:var(--famA);position:relative;}
+  .sw::after{content:"";position:absolute;top:3px;right:3px;width:17px;height:17px;border-radius:50%;background:#fff;}
+  .switch .swt{font-size:11.5px;color:var(--ink);}
+  .ledger{display:flex;flex-direction:column;gap:5px;}
+  .lrow{display:flex;align-items:center;gap:7px;font-size:11px;}
+  .lrow .d{flex:1;background:#f4ece8;color:#8a6a5c;border-radius:6px;padding:4px 7px;}
+  .lrow .plus{color:var(--famA);font-weight:800;}
+  .lrow .r{flex:1;background:var(--famA-tint);color:var(--ink);border:1px solid #cbe0e4;border-radius:6px;padding:4px 7px;}
+
+  @media print{body{background:#fff;padding:0;}.card{box-shadow:none;page-break-inside:avoid;}}
+
+/* ===== PRINT-READY: open in Chrome, Cmd/Ctrl+P, Save as PDF, turn ON Background graphics ===== */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  @page{size:3.7in 6.3in;margin:0;}
+  html,body{background:#fff!important;padding:0!important;margin:0!important;}
+  .wrap{max-width:none!important;margin:0!important;padding:0!important;}
+  .wrap>h1,.sub,.legend,.pairlabel,.note{display:none!important;}
+  .pair{display:block!important;gap:0!important;margin:0!important;}
+  .card{width:3.7in!important;min-height:0!important;height:auto!important;margin:0 auto!important;
+        border:none!important;border-radius:0!important;box-shadow:none!important;
+        page-break-after:always!important;break-inside:avoid!important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Family A — Leading Yourself</h1>
+  <p class="sub">The full family at standard: twelve cards, each with the family identity, a type and use-when tag, a front icon, and a back whose structure re-enacts the idea. Threaded in reading order — the new <b>Talk to Yourself by Name</b> sits right after Name It to Tame It. Research leads each card; the Leader in Me line rides the bottom rail as a doorway you can skip.</p>
+
+  <!-- ============================================================= A1 -->
+  <div class="pairlabel">A1 — Concept · back = a sort</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 36 36" fill="none" stroke="var(--famA)" stroke-width="2"><circle cx="18" cy="18" r="14.5" stroke-dasharray="3 3.5"/><circle cx="18" cy="18" r="8"/><circle cx="18" cy="18" r="2.6" fill="var(--famA)" stroke="none"/></svg></span></div>
+      <div class="kicker">Where to spend your finite energy</div>
+      <div class="title">Work Inside Your Circle of Influence</div>
+      <div class="hook">You carry a long list of things you worry about and a shorter list of things you can move. Your energy does the most good on the shorter list.</div>
+      <div class="research">Decades of research on perceived control find a steadying pattern: people who believe their own actions shape their outcomes cope better with stress, recover faster, and burn out less than those who feel at the mercy of what surrounds them. The mandates and the budget sit outside your reach. Your attention, your calendar, your presence sit inside it.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Concept</div>
+      <div class="backtitle">Two lists worth drawing</div>
+      <div class="instrument">
+        <div class="inst-label">▣ Sort this week's swirl</div>
+        <div class="col hot" style="margin-bottom:10px"><div class="colh">Worrying about — outside your reach</div><div class="chips"><span class="chip" style="background:#f4ece8;border-color:#e4c3b6;color:#8a6a5c">test scores</span><span class="chip" style="background:#f4ece8;border-color:#e4c3b6;color:#8a6a5c">staffing formula</span><span class="chip" style="background:#f4ece8;border-color:#e4c3b6;color:#8a6a5c">district policy</span></div></div>
+        <div class="col cool"><div class="colh">Mine to move this week</div><div class="chips"><span class="chip">the next conversation</span><span class="chip">tomorrow's tone</span><span class="chip">the teacher who needs a word</span></div></div>
+        <div class="askline">“What is the one piece here that is ours?”</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> When a team spirals into what is being done to them, that one question moves the room from stuck to moving without dismissing what is hard.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> The heavy, helpless feeling is usually a sign your attention drifted outside the ring. Pull it back to one thing you can do today.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Ng, Sorensen &amp; Eby (2006), <i>Locus of control at work: A meta-analysis. J. Org. Behavior, 27(8).</i></div><div class="lim">◆ Leader in Me: Habit 1, Be Proactive® · Circle of Influence®</div><span class="next">Try next → How You See Stress Changes It</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================= A2 -->
+  <div class="pairlabel">A2 — Concept · back = a reframe table</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--famA)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a9 9 0 0 1 15-3l3 3"/><path d="M21 15a9 9 0 0 1-15 3l-3-3"/><path d="M21 4v5h-5"/><path d="M3 20v-5h5"/></svg></span></div>
+      <div class="kicker">The reading of the moment you can shift</div>
+      <div class="title">How You See Stress Changes It</div>
+      <div class="hook">The pit in your stomach before a hard meeting is your body getting ready to meet it. How you read that feeling is something you can change.</div>
+      <div class="research">Most of us learned to treat stress as a warning light to shut off. Stanford's Alia Crum tested the other half of the story: people taught that stress can sharpen and strengthen them showed better focus and healthier physiology under pressure than those taught only its harms. The stressor did not change. The reading did.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Concept</div>
+      <div class="backtitle">Flip the reading</div>
+      <div class="instrument">
+        <div class="inst-label">⇄ Same body, other story</div>
+        <div class="twocol">
+          <div class="col hot"><div class="colh">The old reading</div><div class="line">“I need to calm down.”</div><div class="line">“Something is wrong.”</div><div class="line">The adrenaline is a threat.</div></div>
+          <div class="col cool"><div class="colh">The other reading</div><div class="line">“My body is gearing up.”</div><div class="line">“This matters to me.”</div><div class="line">The adrenaline is information.</div></div>
+        </div>
+        <div class="yourturn"><b>Your turn:</b> name the next hard thing, then read it the other way — <i>my body is getting ready for something that matters.</i></div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Heading into observation season, name the other reading: “that energy you feel is readiness, not a sign you can't do this.”</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Notice your self-talk in the ten minutes before something hard. Those words are teaching your body how to respond.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Crum, Salovey &amp; Achor (2013), <i>Rethinking stress. J. Personality &amp; Social Psychology, 104(4).</i></div><div class="lim">◆ Leader in Me: Habit 1, Be Proactive®; Habit 7, Sharpen the Saw®</div><span class="next">Try next → The Cyclic Sigh</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================= A3 -->
+  <div class="pairlabel">A3 — Concept · back = a window band</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--famA)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16M12 4v16"/></svg></span></div>
+      <div class="kicker">Lead from inside your range</div>
+      <div class="title">Your Window Is Your Leadership</div>
+      <div class="hook">There is a range where you think clearly, listen well, and decide wisely. Past its edges, even a good leader makes calls they would not stand behind an hour later.</div>
+      <div class="research">Each of us has a band of arousal in which we function at our best. Outside it — the flood of too much or the fog of too little — the thinking brain hands the wheel to the reflexes. Researchers studying regulation under pressure find the key skill is not staying calm; it is noticing where your edge is and stepping back inside it before you act.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Concept</div>
+      <div class="backtitle">Find your edge before it finds you</div>
+      <div class="instrument">
+        <div class="inst-label">▦ Where are you right now?</div>
+        <div class="band">
+          <div class="zone edge"><span class="zt">Too much — flooded</span>tight jaw · short fuse · racing list</div>
+          <div class="zone win"><span class="zt">Your window</span>you think, listen, and decide well here</div>
+          <div class="zone edge"><span class="zt">Too little — foggy</span>flat · numb · nothing seems worth the effort</div>
+        </div>
+        <div class="askline">Near an edge? One breath, one walk, one pause — then decide.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> A staff reads your state faster than your words. From inside your window the building feels steadier; over the edge, they manage you instead of the work.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Learn your own tells — they show up before the bad decision does. The move near an edge is not to push through; it is to widen the window, then act.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Siegel (1999), <i>The Developing Mind</i> — the window of tolerance as a model of regulated functioning.</div><div class="lim">◆ Leader in Me: Habit 1, Be Proactive®; the Whole-Person paradigm</div><span class="next">Try next → Name It to Tame It</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================= A4 -->
+  <div class="pairlabel">A4 — Tool · back = a granularity ladder</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⏱ ~30 sec · when a feeling has the wheel</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--famA)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.41 2.41 0 0 0 3.42 0l6.58-6.58a2.41 2.41 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1.4" fill="var(--famA)" stroke="none"/></svg></span></div>
+      <div class="kicker">Use it when a feeling has the wheel</div>
+      <div class="title">Name It to Tame It</div>
+      <div class="hook">When a feeling is running you, putting it into words is the first step to getting back in charge. The naming itself takes some of the heat out.</div>
+      <div class="research">Researchers who watched people label what they felt — in plain words — found that putting a feeling into words turns down its intensity, so the reaction loses some of its grip and you get a beat of choice back. A small practice with an outsized effect, and it costs nothing but the act of naming the thing.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the move →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Tool</div>
+      <div class="backtitle">Climb from hot &amp; vague to cool &amp; precise</div>
+      <div class="instrument">
+        <div class="inst-label">▤ The naming ladder</div>
+        <div class="stepscol">
+          <div class="scard" style="border-color:var(--famA)"><span class="sn">4</span><div><b>“Anxious about the 3:00 because I don't have the data yet.”</b> — coolest</div></div>
+          <div class="scard"><span class="sn" style="background:#7fa8b0">3</span><div>“Anxious about the meeting.”</div></div>
+          <div class="scard"><span class="sn" style="background:#b89a8c">2</span><div>“Stressed.”</div></div>
+          <div class="scard"><span class="sn" style="background:#a8674f">1</span><div>“Bad.” — hottest, vaguest</div></div>
+        </div>
+        <div class="yourturn"><b>Your turn:</b> Right now I feel <span class="fillbox"></span> because <span class="fillbox"></span>. The more precise the sentence, the bigger the drop in heat.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> “It sounds like this is really frustrating” hands a worked-up teacher the same beat of relief — and often takes the edge off the whole conversation.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Practise on the small stuff — the traffic, the late report — so it is ready when something big lands.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Lieberman et al. (2007), <i>Putting feelings into words. Psychological Science, 18(5).</i></div><div class="lim">◆ Leader in Me: Habit 1 — the space between stimulus and response</div><span class="next">Try next → Talk to Yourself by Name</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================= A12 (NEW) -->
+  <div class="pairlabel">A12 <span style="color:#2a7d4f">(new)</span> — Concept · back = a pronoun switch</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--famA)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h8M8 14h5"/><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 0 1 5-11 8 8 0 0 1 13 6z"/></svg></span></div>
+      <div class="kicker">Get a step back from your own head</div>
+      <div class="title">Talk to Yourself by Name</div>
+      <div class="hook">When you are spun up, the pronoun you use on yourself matters. Swap “I” for your own name and the moment gets a little easier to think through.</div>
+      <div class="research">Ethan Kross and colleagues found that a small shift in self-talk — addressing yourself by name or as “you” rather than “I” — creates a useful distance from your own emotion. People who did it regulated better under stress, gave wiser advice to themselves, and did it without the mental cost of trying to suppress what they felt. The wording does the work.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Concept</div>
+      <div class="backtitle">Switch the pronoun, gain the distance</div>
+      <div class="instrument">
+        <div class="inst-label">❝ Two ways to say it</div>
+        <div class="twocol">
+          <div class="col hot"><div class="colh">First person — close, hot</div><div class="line">“I can't handle this.”</div><div class="line">“I'm panicking.”</div><div class="line">“Why is this happening to me?”</div></div>
+          <div class="col cool"><div class="colh">Your name — a step back</div><div class="line">“[Name], you've handled harder.”</div><div class="line">“[Name], what does this need?”</div><div class="line">“[Name], here's your next move.”</div></div>
+        </div>
+        <div class="yourturn"><b>Your turn:</b> <span class="fillbox" style="min-width:70px"></span>, you've got the next ten minutes. Start with <span class="fillbox"></span>.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Distinct from Name It to Tame It: that one labels the feeling, this one shifts the pronoun. Offer both — different teachers find the distance through different doors.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Use it in the head-talk just before something hard. Coaching yourself by name is the same advice you'd give a colleague — now aimed where it is hardest to aim it.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Kross et al. (2014), <i>Self-talk as a regulatory mechanism: How you do it matters. J. Personality &amp; Social Psychology, 106(2).</i></div><div class="lim">◆ Leader in Me: Habit 1, Be Proactive®</div><span class="next">Try next → The Cyclic Sigh</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================= A5 -->
+  <div class="pairlabel">A5 — Tool · back = the breath itself</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⏱ ~60 sec · the ninety seconds before something hard</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--famA)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5"/><path d="M12 8c0 1-1 1.5-2 1.7"/><path d="M12 8c0 1 1 1.5 2 1.7"/><path d="M10 9.6V18c0 1.7-1.1 2.5-2.4 2.2-1.7-.3-2.3-2.6-2-4.8.3-2.5 2.1-5.2 4.4-5.8Z"/><path d="M14 9.6V18c0 1.7 1.1 2.5 2.4 2.2 1.7-.3 2.3-2.6 2-4.8-.3-2.5-2.1-5.2-4.4-5.8Z"/></svg></span></div>
+      <div class="kicker">Use it in the ninety seconds before something hard</div>
+      <div class="title">The Cyclic Sigh</div>
+      <div class="hook">There is a way of breathing that settles your body faster than any other, and it takes about a minute. Use it before the observation, the call, the meeting you are dreading.</div>
+      <div class="research">When researchers compared brief daily breathing practices, one came out ahead for calming the body and lifting mood: a double inhale through the nose, then a long exhale through the mouth. A few rounds shifts your physiology toward calm in real time — the most efficient reset you can do with sixty seconds in a hallway.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the breath →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Tool</div>
+      <div class="backtitle">One breath, drawn out</div>
+      <div class="instrument">
+        <div class="inst-label">∿ Follow the line</div>
+        <svg viewBox="0 0 300 96" preserveAspectRatio="none" style="width:100%;height:92px"><line x1="0" y1="80" x2="300" y2="80" stroke="#cddde0" stroke-width="1"/><path d="M8 80 L70 24 L120 14 L290 86" fill="none" stroke="var(--famA)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70" cy="24" r="4" fill="var(--famA)"/><circle cx="120" cy="14" r="4" fill="var(--famA)"/><text x="48" y="44" font-size="11" fill="#33476b" font-family="Georgia">1 · sniff in</text><text x="104" y="9" font-size="11" fill="#33476b" font-family="Georgia">2 · top off</text><text x="200" y="58" font-size="11" fill="#33476b" font-family="Georgia">3 · loooong exhale</text></svg>
+        <div class="askline">The exhale is the lever — make it longer than the breath in. Repeat 1–3 min.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Name it as a normal tool. A staff that sees the principal take a breath before responding learns steadiness is a practice, not a personality.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2 5 4-14 2 7h6"/></svg><div><b>For you.</b> In the parking lot before an 8 a.m. observation. Between two meetings that need different versions of you.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Balban et al. (2023), <i>Brief structured respiration practices. Cell Reports Medicine, 4(1).</i></div><div class="lim">◆ Leader in Me: Habit 1 &amp; Habit 7, Sharpen the Saw®</div><span class="next">Try next → The Transition Ritual</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================= A6 -->
+  <div class="pairlabel">A6 — Tool · back = a threshold sequence</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⏱ ~20 sec · between two moments that need different yous</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--famA)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M4 21h16"/><circle cx="14.5" cy="12" r="1" fill="var(--famA)" stroke="none"/></svg></span></div>
+      <div class="kicker">Use it between two moments that need different versions of you</div>
+      <div class="title">The Transition Ritual</div>
+      <div class="hook">A principal's day is a string of hard switches — a discipline issue, then a class visit, then a grieving parent. A small ritual between them keeps one moment from bleeding into the next.</div>
+      <div class="research">Without a marker between events, the residue of the last one rides into the next, so frustration from a tense call shows up in a classroom that did nothing wrong. Research on attention residue finds a brief, deliberate transition — the same one each time — tells your body the last thing is finished and the next has your full attention.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Tool</div>
+      <div class="backtitle">Draw a line at the doorway</div>
+      <div class="instrument">
+        <div class="inst-label">⊓ Cross the threshold</div>
+        <div class="flow">
+          <div class="fstep"><b>1</b>name the last thing done</div>
+          <div class="fstep"><b>2</b>your marker — breath, hand on the frame, sip</div>
+          <div class="fstep"><b>3</b>let it draw the line</div>
+          <div class="fstep"><b>4</b>name what the next moment needs</div>
+        </div>
+        <div class="askline">“That conversation is complete for now.”</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Encourage teachers to build their own version between classes or before a tough meeting. A building full of clean transitions runs steadier.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> It works because it is the same every time. Keep it small enough that you will actually do it on the worst days.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Leroy (2009), <i>Why is it so hard to do my work? Attention residue. Org. Behavior &amp; Human Decision Processes, 109(2).</i></div><div class="lim">◆ Leader in Me: Habit 3, Put First Things First®; Habit 7</div><span class="next">Try next → Micro-Breaks</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================= A7 -->
+  <div class="pairlabel">A7 — Tool · back = a day's fuel stops</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⏱ 1–2 min · scattered, before you're drained</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--famA)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/><path d="M11 9l-2 3h3l-2 3" stroke-width="1.6"/></svg></span></div>
+      <div class="kicker">Use them to refuel before you are running on empty</div>
+      <div class="title">Micro-Breaks</div>
+      <div class="hook">You do not get a lunch hour. You get ninety seconds between fires. Used on purpose, those small gaps are enough to keep you steady through a long day.</div>
+      <div class="research">Short pauses — even a minute or two, taken before you are depleted rather than after — measurably restore energy and attention across a workday. A meta-analysis of micro-breaks found they work best as prevention: a few deliberate resets through the morning leave more in reserve by three o'clock than one long collapse at the end.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Tool</div>
+      <div class="backtitle">Fuel stops, not rewards</div>
+      <div class="instrument">
+        <div class="inst-label">⛽ Scatter them before three o'clock</div>
+        <div class="timeline">
+          <div class="tl-line"></div>
+          <div class="stop" style="left:12%"></div>
+          <div class="stop" style="left:42%"></div>
+          <div class="stop big" style="left:78%"></div>
+        </div>
+        <div class="tl-ends"><span>morning arrival</span><span>protect the 3 p.m. one</span></div>
+        <div class="chips"><span class="chip">60 sec of real air</span><span class="chip">far-window gaze</span><span class="chip">slow glass of water</span><span class="chip">a walk to another hall</span><span class="chip">one cyclic sigh</span></div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Model that stepping away for a minute is sound practice, not slacking. A staff that watches the principal refuel learns it is allowed to.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> Make them real breaks from input — not a scroll through email that only trades one demand for another.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Albulescu et al. (2022), <i>“Give me a break!” A systematic review &amp; meta-analysis on micro-breaks. PLOS ONE, 17(8).</i></div><div class="lim">◆ Leader in Me: Habit 7, Sharpen the Saw®</div><span class="next">Try next → The One Resistance Action</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================= A8 -->
+  <div class="pairlabel">A8 — Practice · back = a daily rep</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">PRACTICE</span></div>
+      <div class="tagrow"><span class="tag">↻ daily · for the days you don't feel like it</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--famA)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v7"/><path d="m8.5 5.5 3.5-3.5 3.5 3.5"/><path d="M3 21h18"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg></span></div>
+      <div class="kicker">A daily practice for the days you do not feel like it</div>
+      <div class="title">The One Resistance Action</div>
+      <div class="hook">On the days the work asks more than you have, the practice is not to do everything. It is to do one hard thing you are avoiding, and let that carry the day.</div>
+      <div class="research">Motivation tends to follow action rather than precede it, so waiting to feel ready is a long wait. Implementation-intention research shows that naming one resisted thing and doing it first builds tenacity that compounds. The day does not get easier. You get more willing to meet it.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the rep →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Practice</div>
+      <div class="backtitle">Name one. Do it first. Mark it done.</div>
+      <div class="instrument">
+        <div class="inst-label">◷ The daily rep</div>
+        <div class="yourturn" style="margin-top:0;margin-bottom:10px">Today I'm resisting: <span class="fillbox" style="min-width:140px"></span></div>
+        <div class="flow">
+          <div class="fstep"><b>1</b>name the one you're circling</div>
+          <div class="fstep"><b>2</b>do it first, before the urgent</div>
+          <div class="fstep"><b>3</b>mark it &amp; let the win set the tone</div>
+        </div>
+        <div class="askline">Hard day? One hard sentence in one hard email still counts.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Offer it to a stuck teacher: “What is the one thing you're avoiding? Start there.” It turns vague overwhelm into a single doable step.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg><div><b>Why it adds up.</b> One hard thing met each day builds the muscle of starting — and starting is most of the battle. Over a term, the avoided things stop piling into dread.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Gollwitzer &amp; Sheeran (2006), <i>Implementation intentions and goal achievement: A meta-analysis. Advances in Exp. Social Psychology, 38</i> (94 studies, d = 0.65).</div><div class="lim">◆ Leader in Me: Habit 3, Put First Things First®</div><span class="next">Try next → A Weekly Rhythm of Commitments</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================= A9 -->
+  <div class="pairlabel">A9 — Concept · back = the ripple</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">CONCEPT</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--famA)" stroke-width="1.7"><circle cx="12" cy="12" r="2.4" fill="var(--famA)" stroke="none"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="10" opacity=".6"/></svg></span></div>
+      <div class="kicker">What you carry in, the room catches</div>
+      <div class="title">Your Mood Sets the Room</div>
+      <div class="hook">The mood you walk in with does not stay yours. A staff catches it before you say a word, and it shapes how the next hour goes.</div>
+      <div class="research">Sigal Barsade's “ripple effect” studies held up across settings: one person's mood spreads through a group, shifts how people cooperate, and changes what they believe about the work — often before anyone notices. A leader's mood ripples furthest, because everyone is already reading the person in charge. The point is not to perform cheer; it is to know that whatever state you bring travels.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip to see what it looks like →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Concept</div>
+      <div class="backtitle">What you carry travels</div>
+      <div class="instrument ripple">
+        <div class="inst-label">◎ The ripple</div>
+        <svg viewBox="0 0 300 104"><circle cx="60" cy="52" r="6" fill="var(--famA)"/><text x="60" y="56" font-size="8" fill="#fff" text-anchor="middle">you</text><circle cx="60" cy="52" r="20" fill="none" stroke="var(--famA)" stroke-width="2" opacity=".8"/><circle cx="60" cy="52" r="34" fill="none" stroke="var(--famA)" stroke-width="1.8" opacity=".55"/><circle cx="60" cy="52" r="48" fill="none" stroke="var(--famA)" stroke-width="1.6" opacity=".32"/><text x="120" y="40" font-size="11" fill="#33476b" font-family="Georgia">→ the person beside you</text><text x="120" y="58" font-size="11" fill="#33476b" font-family="Georgia">→ the room</text><text x="120" y="76" font-size="11" fill="#33476b" font-family="Georgia">→ the next hour</text></svg>
+        <div class="askline">The first 30 seconds set the temperature. Choose the state before you walk in.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Real, grounded steadiness from you settles a jittery staff faster than any reassurance in words. You have an outsized hand on the dial.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> This is not a call to hide what you feel. On a genuinely hard day, naming it plainly can steady a room more than a forced smile.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Barsade (2002), <i>The ripple effect. Administrative Science Quarterly, 47(4)</i>; Sy, Côté &amp; Saavedra (2005), <i>J. Applied Psychology, 90(2).</i></div><div class="lim">◆ Leader in Me: Habit 1, Be Proactive®; the Whole-Person paradigm</div><span class="next">Try next → Reset Your Own Mood</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================= A10 -->
+  <div class="pairlabel">A10 — Tool · back = a threshold reset</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">TOOL</span></div>
+      <div class="tagrow"><span class="tag">⏱ ~2 min · in the doorway, before you enter</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--famA)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span></div>
+      <div class="kicker">Use it in the doorway, before you enter</div>
+      <div class="title">Reset Your Own Mood</div>
+      <div class="hook">You cannot always choose what the last hour handed you. You can choose what you carry into the next room. This is the reset for the threshold.</div>
+      <div class="research">Since a leader's state travels to everyone in the room, the moment that matters most is the one just before you enter it. A brief, deliberate reset at the door does more than a long recovery later, because it lands before the ripple starts — small enough to do in a hallway with a meeting waiting.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the steps →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Tool</div>
+      <div class="backtitle">Two minutes at the door</div>
+      <div class="instrument">
+        <div class="inst-label">⟳ Scan · Settle · Set · Enter</div>
+        <div class="stepscol">
+          <div class="scard"><span class="sn">1</span><div><b>Scan.</b> Name what you're carrying in a word — frustrated, scattered, flat. You don't need to fix it, just see it.</div></div>
+          <div class="scard"><span class="sn">2</span><div><b>Settle.</b> Three slow breaths, exhale longer than the inhale. Fastest reliable way to bring the body down a notch.</div></div>
+          <div class="scard"><span class="sn">3</span><div><b>Set.</b> One true thing you're curious about or grateful for in the people you're about to face.</div></div>
+          <div class="scard" style="border-color:var(--famA)"><span class="sn">4</span><div><b>Enter</b> with that — rather than with the thing you were just carrying.</div></div>
+        </div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>With your staff.</b> Naming this as normal practice gives teachers permission to reset between a tough class and the next one. A building that resets at its thresholds carries less of each moment forward.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Emotional-contagion research (Barsade 2002; Sy et al. 2005) + emotion regulation (Gross 1998); breathing step from Balban et al. (2023).</div><div class="lim">◆ Leader in Me: Habit 1; Habit 7, Sharpen the Saw®</div><span class="next">Try next → Listen to Understand First</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================= A11 -->
+  <div class="pairlabel">A11 — Practice · back = a boundary</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself</div><span class="typepill">PRACTICE</span></div>
+      <div class="tagrow"><span class="tag">↻ ongoing · so a staff can carry the load</span></div>
+      <div class="motif"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--famA)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="M5.6 6.6a8 8 0 1 0 12.8 0"/></svg></span></div>
+      <div class="kicker">How a staff stays in the work without being consumed by it</div>
+      <div class="title">Protect the Detachment</div>
+      <div class="hook">The demands on a school will not drop. What a leader can shape is whether people get to fully step away when they are off — which is what lets them carry the demands without burning down.</div>
+      <div class="research">Sonnentag and colleagues followed 309 human-service workers for a year. The buffer between high demands and exhaustion was psychological detachment — the ability to switch off during off hours. The detail that matters most: it is rarely the after-hours contact that blocks it. It is the <i>expectation</i> of being reachable that keeps the mind tethered.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the practices →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead"><svg class="glyph" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Leading Yourself · Practice</div>
+      <div class="backtitle">Protect the switch-off</div>
+      <div class="instrument">
+        <div class="inst-label">⏻ The expectation is the lever</div>
+        <div class="switch"><span class="sw"></span><span class="swt"><b>Off-hours email is not expected</b> to be read or answered. Say it plainly — removing the expectation is the lever, not the message.</span></div>
+        <div class="ledger">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--famA);font-weight:700;margin-bottom:1px">Pair every demand with a resource</div>
+          <div class="lrow"><span class="d">new system</span><span class="plus">+</span><span class="r">time to learn it</span></div>
+          <div class="lrow"><span class="d">new duty</span><span class="plus">+</span><span class="r">autonomy over method</span></div>
+        </div>
+        <div class="askline">You set the conditions; the stepping away is theirs to do.</div>
+      </div>
+      <div class="beats">
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg><div><b>Model it.</b> If you send weekend email, no policy will be believed. Schedule-send to land in the morning. A staff watches what you do at nine on a Sunday, not the handbook.</div></div>
+        <div class="beat"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><div><b>For you.</b> A leader who never detaches becomes the depleted center of a depleted building. Protect your own switch-off with the seriousness you ask of others.</div></div>
+      </div>
+      <div class="rail"><div class="src">Source. Sonnentag, Binnewies &amp; Mojza (2010), <i>J. Applied Psychology, 95(5)</i> (12-month, N = 309); on the job demands-resources model (Demerouti et al., 2001).</div><div class="lim">◆ Leader in Me: Habit 7, Sharpen the Saw®; the Whole-Person paradigm</div><span class="next">Try next → Subtract Before You Add</span></div>
+    </div></div>
+  </div>
+
+</div>
+</body>
+</html>

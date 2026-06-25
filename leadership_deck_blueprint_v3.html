@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership Deck — Blueprint v3 (research-led)</title>
+<style>
+  :root{
+    --ink:#001B49; --ink-soft:#43536e; --line:#e2e6ec; --paper:#fff;
+    --A:#1F7A8C; --B:#3E8E5A; --C:#C9971F; --D:#7A5AA6; --E:#C5532F; --F:#2D6CB5;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef0f3;color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased;padding:38px 22px 70px;line-height:1.5;}
+  .wrap{max-width:1020px;margin:0 auto;}
+  h1{font-family:Georgia,serif;font-size:29px;margin:0 0 4px;}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:830px;margin:0 0 22px;}
+  h2{font-family:Georgia,serif;font-size:20px;margin:30px 0 12px;}
+
+  /* priority stack */
+  .stack{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px;}
+  .layer{display:flex;gap:13px;align-items:flex-start;padding:13px 16px;border-top:1px solid #eef1f4;}
+  .layer:first-child{border-top:none;}
+  .lv{flex:none;width:96px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+  .lv.lead{color:var(--E);} .lv.glimpse{color:#8b94a6;} .lv.under{color:#aab2c0;}
+  .ld{font-size:13.6px;flex:1;}
+  .ld b{color:var(--ink);}
+  .bar{height:7px;}
+  .bar.lead{background:var(--E);} .bar.glimpse{background:#c2cad6;} .bar.under{background:#e3e7ec;}
+
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:14px;}
+  .panel h3{margin:0 0 8px;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-soft);}
+  .panel ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;} .panel li{margin-bottom:6px;}
+  .panel.win{border-left:4px solid var(--E);}
+
+  .fam{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:15px;}
+  .fhead{padding:11px 16px;color:#fff;}
+  .fhead .nm{font-family:Georgia,serif;font-size:17px;}
+  .fhead .chal{font-size:11.5px;opacity:.95;display:block;}
+  .fbody{padding:11px 16px 14px;}
+  .have{font-size:12.5px;color:var(--ink-soft);margin-bottom:9px;} .have b{color:var(--ink);}
+  .glim{font-size:11.5px;color:#8b94a6;margin-bottom:10px;}
+  .glim b{color:#6b7589;}
+  .retitle,.rename{background:#fff6da;border:1px solid #f0e0a8;border-radius:8px;padding:8px 11px;font-size:12.5px;margin-bottom:11px;}
+  .retitle b,.rename b{color:#9a7a13;}
+
+  .addhd{font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:#3E8E5A;font-weight:700;margin-bottom:7px;}
+  .new{display:flex;gap:11px;padding:9px 0;border-top:1px dashed #d9e3dc;}
+  .new:first-of-type{border-top:none;}
+  .ni{flex:none;width:54px;}
+  .pill{font-size:9.5px;font-weight:700;letter-spacing:.5px;padding:2px 6px;border-radius:4px;color:#fff;text-transform:uppercase;}
+  .pC{background:#5a6b86;} .pT{background:#2D6CB5;} .pP{background:#3E8E5A;}
+  .rec{font-size:10px;color:#9aa3b4;border:1px solid #e0e4ea;border-radius:9px;padding:1px 6px;margin-left:4px;}
+  .nt{flex:1;}
+  .nt .h{font-weight:600;color:var(--ink);font-size:13.5px;}
+  .nt .why{color:var(--ink-soft);font-size:12.4px;}
+  .nt .src{font-size:11.5px;color:#b4501f;font-style:italic;}
+  .nt .lim{font-size:11px;color:#8b94a6;}
+  .rc{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:var(--ink);border-radius:4px;padding:1px 6px;margin-left:6px;}
+  @media print{body{background:#fff;padding:0;}.fam,.panel,.stack{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Leadership Deck blueprint <span class="rc">v3 · research-led</span></h1>
+  <p class="sub">Re-leveled. The <b>research is the spine</b> and the named source on every card. <b>Leader in Me is a glimpse</b> — one skippable line that signals where the idea lives, never enough to give the IP away. FranklinCovey models stay <b>faint undercurrents</b> we nod to, not the architecture. The deck is still organized by the leadership challenge, the way it already is.</p>
+
+  <h2>What leads, what only glimpses</h2>
+  <div class="stack">
+    <div class="bar lead"></div>
+    <div class="layer"><div class="lv lead">Leads</div><div class="ld"><b>The research.</b> Each card is built on one piece of primary, peer-reviewed work, named on the back. This is the thread we protect — the deck's reason to exist.</div></div>
+    <div class="bar glimpse"></div>
+    <div class="layer"><div class="lv glimpse">Glimpses</div><div class="ld"><b>Leader in Me.</b> A single bottom line — “where this already lives in LiM” — there to skip if you don't use it. A doorway, not the room. Protects the IP by naming, not teaching.</div></div>
+    <div class="bar under"></div>
+    <div class="layer"><div class="lv under">Undercurrent</div><div class="ld"><b>FC models</b> (4 Roles, Speed of Trust, 4DX). Felt, not flagged. They may shape word choice and the occasional footnote, but they are never the organizing frame. <b>4DX stays unnamed</b> unless the research itself adds to the practice.</div></div>
+  </div>
+
+  <h2>Families — organized by the challenge, led by research</h2>
+
+  <!-- A -->
+  <div class="fam">
+    <div class="fhead" style="background:var(--A)"><span class="nm">A · Leading Yourself</span><span class="chal">“Running on empty, or reacting more than you mean to?”</span></div>
+    <div class="fbody">
+      <div class="have"><b>Have (11, deepest).</b> Firm up one soft citation: A8 The One Resistance Action.</div>
+      <div class="glim"><b>LiM glimpse:</b> Habit 1 · Habit 7 (named on the back only).</div>
+      <div class="addhd">Proposed</div>
+      <div class="new"><div class="ni"><span class="pill pC">C</span></div><div class="nt"><div class="h">Talk to Yourself by Name <span class="rec">optional</span></div><div class="why">Self-distancing before something hard improves regulation. Distinct from Name It to Tame It.</div><div class="src">lead: Kross et al., 2014 (cand.)</div></div></div>
+    </div>
+  </div>
+
+  <!-- B -->
+  <div class="fam">
+    <div class="fhead" style="background:var(--B)"><span class="nm">B · Safety &amp; Trust</span><span class="chal">“Do people hold back with you, or is trust thin on the team?”</span></div>
+    <div class="fbody">
+      <div class="have"><b>Have (7).</b> Trust Account, Listen to Understand First, Make It Safe to Speak Up, etc.</div>
+      <div class="glim"><b>LiM glimpse:</b> the trust language can lean on Speed of Trust on the footnote — a nod, not a reproduction.</div>
+      <div class="addhd">Proposed</div>
+      <div class="new"><div class="ni"><span class="pill pP">P</span><span class="rec">✓ rec</span></div><div class="nt"><div class="h">Repair After You Get It Wrong</div><div class="why">Trust is rebuilt through repair, not perfection. Naming a misstep and repairing it makes the team safer, not weaker.</div><div class="src">lead: rupture-&amp;-repair / apology research (cand.)</div><div class="lim">glimpse: Speed of Trust “Right Wrongs.”</div></div></div>
+      <div class="new"><div class="ni"><span class="pill pT">T</span></div><div class="nt"><div class="h">Go First with the Uncertain Thing</div><div class="why"><b>Fold into B3 (Make It Safe to Speak Up)</b> rather than a separate card.</div></div></div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="fam">
+    <div class="fhead" style="background:var(--C)"><span class="nm">C · Conviction &amp; Cohesion</span><span class="chal">“Has the staff stopped trusting it can move the outcome?”</span></div>
+    <div class="fbody">
+      <div class="retitle"><b>Retitle:</b> “Shared Belief Lifts Every Classroom” → <b>“Shared Vision Lifts Every Classroom”</b> (or “Shared Confidence”). Keeps the collective-efficacy research; drops the religious read of “belief.”</div>
+      <div class="have"><b>Have (5).</b></div>
+      <div class="glim"><b>LiM glimpse:</b> Habit 2 (begin with the end in mind) on the footnote.</div>
+      <div class="addhd">Proposed</div>
+      <div class="new"><div class="ni"><span class="pill pT">T</span><span class="rec">✓ rec</span></div><div class="nt"><div class="h">Borrow Confidence from a Near-Peer</div><div class="why">Shared confidence grows fastest when staff watch a teacher <i>like them</i> succeed — vicarious mastery, not pep talks.</div><div class="src">lead: Bandura, sources of efficacy (cand.)</div></div></div>
+      <div class="new"><div class="ni"><span class="pill pC">C</span></div><div class="nt"><div class="h">Connect the Work to a Why</div><div class="why">Newer-edge: performance lifts when daily work is tied to meaning beyond the metric. A less-known best practice.</div><div class="src">lead: transformational leadership, Bass &amp; Riggio (cand.)</div></div></div>
+    </div>
+  </div>
+
+  <!-- D -->
+  <div class="fam">
+    <div class="fhead" style="background:var(--D)"><span class="nm">D · Ownership</span><span class="chal">“Is too much routing through you, with little owned by others?”</span></div>
+    <div class="fbody">
+      <div class="have"><b>Have (5).</b> Share the Real Leadership already carries distributed-leadership research.</div>
+      <div class="glim"><b>LiM glimpse:</b> Habit 3 · the idea that everyone can lead (named, not unpacked).</div>
+      <div class="addhd">Proposed</div>
+      <div class="new"><div class="ni"><span class="pill pC">C</span><span class="rec">✓ rec</span></div><div class="nt"><div class="h">Autonomy Needs Guardrails</div><div class="why">The fresh counter to “just delegate”: people give more to work that is theirs <i>and</i> clearly bounded.</div><div class="src">lead: self-determination theory, Deci &amp; Ryan (cand.)</div></div></div>
+    </div>
+  </div>
+
+  <!-- E -->
+  <div class="fam">
+    <div class="fhead" style="background:var(--E)"><span class="nm">E · Goal Execution</span><span class="chal">“A goal that set in August and will not move by spring?”</span></div>
+    <div class="fbody">
+      <div class="have"><b>Have (8, deep).</b> Focus, lead measures, scoreboard, weekly cadence — strong on the <i>mechanics</i>.</div>
+      <div class="glim"><b>LiM glimpse:</b> Habit 3 · 4DX nodded to on the footnote only — <b>not named as the structure.</b></div>
+      <div class="addhd">Proposed — the LiM culture difference</div>
+      <div class="new"><div class="ni"><span class="pill pC">C</span><span class="rec">✓✓ priority</span></div><div class="nt"><div class="h">A Goal the Whole Staff Owns</div><div class="why"><b>The missing differentiator.</b> A goal moves when it isn't the principal's goal pushed down, but a <b>shared system everyone believes in and has a role in</b>. Mechanics don't move a goal; shared ownership does. This is the culture/leadership layer LiM adds to goal-setting — taught through the research, not as lore.</div><div class="src">lead: participative goal-setting &amp; commitment (Locke &amp; Latham) + collective efficacy (Goddard/Hattie) (cand.)</div><div class="lim">glimpse: everyone plays a role in the goal.</div></div></div>
+    </div>
+  </div>
+
+  <!-- F -->
+  <div class="fam">
+    <div class="fhead" style="background:var(--F)"><span class="nm">F · <span style="text-decoration:underline">rename needed</span></span><span class="chal">“Is conflict, or a meeting that decides nothing, in the way?”</span></div>
+    <div class="fbody">
+      <div class="rename"><b>Rename “Working Through Others”:</b> recommend <b>“Collaboration &amp; Conflict”</b> (says plainly what's inside). Alternates: “Working With Others” · “Leading the Group.”</div>
+      <div class="have"><b>Have (4 — thinnest, the priority gap):</b> The Conflict Is Not the Curriculum · Ask, Do Not Assume · Write Before You Talk · Run the Pre-Mortem.</div>
+      <div class="glim"><b>LiM glimpse:</b> Habit 5 · Habit 6 on the footnote.</div>
+      <div class="addhd">Proposed — bring it to 6</div>
+      <div class="new"><div class="ni"><span class="pill pT">T</span><span class="rec">✓ rec</span></div><div class="nt"><div class="h">Find the Interest Behind the Position</div><div class="why">Most stuck disagreements are two positions hiding two compatible interests. The why under the what is the unlock.</div><div class="src">lead: Fisher &amp; Ury, interest-based negotiation (cand.)</div></div></div>
+      <div class="new"><div class="ni"><span class="pill pP">P</span><span class="rec">✓ rec</span></div><div class="nt"><div class="h">Steelman Before You Argue</div><div class="why">State the other side better than they could before you respond. Not the tired “active listening.”</div><div class="src">lead: Galinsky, perspective-taking (cand.)</div></div></div>
+      <div class="new"><div class="ni"><span class="pill pP">P</span><span class="rec">optional</span></div><div class="nt"><div class="h">Disagree and Commit</div><div class="why">How a team closes a decision after real dissent so it actually moves.</div><div class="src">lead: group decision-making / commitment research (cand.)</div></div></div>
+    </div>
+  </div>
+
+  <div class="panel win">
+    <h3>Decisions to unlock the research pass</h3>
+    <ul>
+      <li><b>Easy yes:</b> retitle C1 → “Shared Vision,” rename Family F → “Collaboration &amp; Conflict,” fold “Go First” into B3.</li>
+      <li><b>Priority add:</b> “A Goal the Whole Staff Owns” (E) — the LiM culture differentiator, research-led.</li>
+      <li><b>Recommended set (✓):</b> Repair After You Get It Wrong (B), Borrow Confidence + Connect the Work to a Why (C), Autonomy Needs Guardrails (D), Find the Interest + Steelman (F).</li>
+      <li><b>For you:</b> the two optionals — Talk to Yourself by Name (A), Disagree and Commit (F).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
