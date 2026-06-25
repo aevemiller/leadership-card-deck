@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Principal's Deck — Start Here</title>
+<style>
+  :root{ --ink:#001B49; --ink-soft:#43536e; --paper:#fff; --line:#dfe3ea;
+         --A:#1F7A8C; --B:#3E8E5A; --C:#B5841A; --D:#7A5AA6; --E:#C5532F; --F:#2D6CB5; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef0f3;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:40px 24px 64px;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 6px;}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:820px;line-height:1.55;margin:0 0 26px;}
+  .pairlabel{width:100%;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:14px 0 2px;}
+  .pair{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:30px;align-items:flex-start;}
+  .card{width:355px;min-height:560px;background:var(--paper);border-radius:16px;box-shadow:0 6px 22px rgba(0,20,60,.13);overflow:hidden;display:flex;flex-direction:column;border:1px solid #e4e7ec;position:relative;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,var(--A),var(--B),var(--C),var(--D),var(--E),var(--F));}
+  .pad{padding:20px 22px 16px;display:flex;flex-direction:column;height:100%;flex:1;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;}
+  .fam{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--ink);text-transform:uppercase;}
+  .glyph{width:21px;height:21px;flex:none;}
+  .typepill{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#fff;background:var(--ink);border-radius:5px;padding:3px 8px;}
+  .title{font-family:Georgia,serif;font-size:27px;line-height:1.1;margin:16px 0 10px;color:var(--ink);}
+  .hook{font-weight:700;font-size:14px;line-height:1.45;margin:0 0 13px;}
+  .seclab{font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px;}
+  .flip{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);}
+  .flip .arrow{font-style:italic;color:var(--ink);font-weight:600;}
+  .backhead{font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--ink);text-transform:uppercase;margin-top:4px;}
+  .backtitle{font-family:Georgia,serif;font-size:19px;color:var(--ink);margin:3px 0 13px;}
+
+  /* three kinds */
+  .kinds{display:flex;flex-direction:column;gap:9px;}
+  .kind{display:flex;gap:11px;align-items:flex-start;background:#f7f8fb;border:1px solid var(--line);border-radius:9px;padding:10px 12px;}
+  .ktag{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.6px;color:#fff;border-radius:5px;padding:3px 7px;margin-top:1px;}
+  .kind .kt{font-size:12.4px;color:var(--ink-soft);line-height:1.4;}
+  .kind .kt b{color:var(--ink);}
+
+  /* numbered steps */
+  .steps{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+  .step{display:flex;gap:11px;align-items:flex-start;}
+  .snum{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .step .st{font-size:12.6px;line-height:1.42;}
+  .step .st b{color:var(--ink);}
+  .step .st a{color:var(--F);text-decoration:none;font-weight:600;}
+  .note{background:#f7f8fb;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:11.6px;color:var(--ink-soft);line-height:1.5;}
+  .note b{color:var(--ink);}
+
+  /* router */
+  .router{display:flex;flex-direction:column;gap:7px;margin-bottom:11px;}
+  a.row{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:9px;padding:9px 11px;transition:transform .1s,box-shadow .1s;}
+  a.row:hover{transform:translateX(2px);box-shadow:0 4px 12px rgba(0,20,60,.1);}
+  .row .q{flex:1;font-size:12px;line-height:1.35;color:var(--ink);}
+  .row .fam2{flex:none;text-align:right;}
+  .row .fl{font-size:9px;font-weight:800;color:var(--c);letter-spacing:.4px;}
+  .row .fn{font-size:11.5px;font-weight:700;color:var(--ink);}
+  .row .go{color:var(--c);font-weight:800;font-size:14px;}
+  .tiebreak{background:#001B49;color:#fff;border-radius:9px;padding:10px 12px;font-size:11.8px;line-height:1.45;}
+  .tiebreak b{color:#fff;}
+
+  @media print{
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+    @page{size:3.7in 6.3in;margin:0;}
+    html,body{background:#fff!important;padding:0!important;margin:0!important;}
+    .wrap{max-width:none!important;margin:0!important;padding:0!important;}
+    .wrap>h1,.sub,.pairlabel{display:none!important;}
+    .pair{display:block!important;gap:0!important;margin:0!important;}
+    .card{width:3.7in!important;min-height:0!important;height:auto!important;margin:0 auto!important;border:none!important;border-radius:0!important;box-shadow:none!important;page-break-after:always!important;break-inside:avoid!important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The Principal's Deck — the on-ramp</h1>
+  <p class="sub">Two cards that open the deck: <b>Start Here</b> explains how it works, and <b>Where to Begin</b> routes you from the week you're in to the family that fits. (Renamed to be our own — not borrowed from anyone else's deck.)</p>
+
+  <!-- ============ START HERE ============ -->
+  <div class="pairlabel">Front-matter · orientation</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg> The Principal's Deck</div><span class="typepill">START HERE</span></div>
+      <div class="title">Start Here</div>
+      <div class="hook">Forty-nine cards for leading yourself and the people around you. Each holds one idea worth knowing, drawn from primary research and written to be used by Monday.</div>
+      <div class="seclab">Three kinds of card</div>
+      <div class="kinds">
+        <div class="kind"><span class="ktag" style="background:#5a6b86">Concept</span><div class="kt"><b>A lens you carry.</b> Changes how you see a situation.</div></div>
+        <div class="kind"><span class="ktag" style="background:#2D6CB5">Tool</span><div class="kt"><b>A move for a moment.</b> Changes what you do, right when you need it.</div></div>
+        <div class="kind"><span class="ktag" style="background:#3E8E5A">Practice</span><div class="kt"><b>A habit on a rhythm.</b> Changes what you do, scheduled and repeated.</div></div>
+      </div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for how to use it →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">The Principal's Deck · Start Here</div>
+      <div class="backtitle">Put any card to work this week</div>
+      <div class="steps">
+        <div class="step"><span class="snum">1</span><div class="st"><b>Name the week you're in.</b> The <a href="leadership_deck_front_matter.html">Where to Begin</a> card routes you to the family that fits.</div></div>
+        <div class="step"><span class="snum">2</span><div class="st"><b>Pull the card it points to.</b> The front sets up the idea and the one piece of research under it. Flip for the move — with a beat for your staff and a beat for you.</div></div>
+        <div class="step"><span class="snum">3</span><div class="st"><b>Follow the thread.</b> Every back ends with a “Try next” link to the card that naturally follows.</div></div>
+        <div class="step"><span class="snum">4</span><div class="st"><b>Or start from a challenge.</b> When you already know the situation, jump to the <a href="leadership_deck_applied_leadership.html">Applied Leadership</a> paths.</div></div>
+      </div>
+      <div class="note">Every card names its <b>source</b> on the back — primary, peer-reviewed. The single <b>Leader in Me</b> line at the bottom shows where the idea already lives in that work; if you don't use Leader in Me, skip it.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Next → Where to Begin</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============ WHERE TO BEGIN ============ -->
+  <div class="pairlabel">Front-matter · the router</div>
+  <div class="pair">
+    <div class="card"><div class="pad">
+      <div class="topbar"><div class="fam"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="3"/><path d="M12 2a7 7 0 0 0-7 7c0 4 7 13 7 13s7-9 7-13a7 7 0 0 0-7-7z"/></svg> The Principal's Deck</div><span class="typepill">THE ROUTER</span></div>
+      <div class="title">Where to Begin</div>
+      <div class="hook">You rarely wake up wanting a concept. You wake up with a real challenge in front of you. Name the week you're in, and start there.</div>
+      <div class="seclab">How to use it</div>
+      <div class="note" style="margin-bottom:13px">Flip this card over and <b>read down the questions</b>. Stop at the first one that fits the week you're in, and go to the family it points to. The rest can wait.</div>
+      <div class="note">Not sure? The deck works from any door — pulling one card and following its “Try next” thread will carry you to the others soon enough.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Flip for the questions →</span></div>
+    </div></div>
+    <div class="card"><div class="pad">
+      <div class="backhead">The Principal's Deck · Where to Begin</div>
+      <div class="backtitle">Read down. Stop at the first that fits.</div>
+      <div class="router">
+        <a class="row" style="--c:var(--A)" href="leadership_deck_family_A_leading_yourself.html"><span class="q">Running on empty, or reacting more than you mean to?</span><span class="fam2"><div class="fl">FAMILY A</div><div class="fn">Leading Yourself</div></span><span class="go">→</span></a>
+        <a class="row" style="--c:var(--B)" href="leadership_deck_family_B_safety_trust.html"><span class="q">Do people hold back with you, or is trust thin on the team?</span><span class="fam2"><div class="fl">FAMILY B</div><div class="fn">Safety &amp; Trust</div></span><span class="go">→</span></a>
+        <a class="row" style="--c:var(--C)" href="leadership_deck_family_C_conviction_cohesion.html"><span class="q">Has the staff stopped trusting it can move the outcome?</span><span class="fam2"><div class="fl">FAMILY C</div><div class="fn">Conviction &amp; Cohesion</div></span><span class="go">→</span></a>
+        <a class="row" style="--c:var(--D)" href="leadership_deck_family_D_ownership.html"><span class="q">Is too much routing through you, with little owned by others?</span><span class="fam2"><div class="fl">FAMILY D</div><div class="fn">Ownership</div></span><span class="go">→</span></a>
+        <a class="row" style="--c:var(--E)" href="leadership_deck_family_E_goal_execution.html"><span class="q">A goal that set in August and won't move by spring?</span><span class="fam2"><div class="fl">FAMILY E</div><div class="fn">Goal Execution</div></span><span class="go">→</span></a>
+        <a class="row" style="--c:var(--F)" href="leadership_deck_family_F_collaboration_conflict.html"><span class="q">Is conflict, or a meeting that decides nothing, in the way?</span><span class="fam2"><div class="fl">FAMILY F</div><div class="fn">Collaboration &amp; Conflict</div></span><span class="go">→</span></a>
+      </div>
+      <div class="tiebreak">Said yes to more than one? <b>Start at the top.</b> Leading yourself steadies the ground the rest is built on.</div>
+      <div class="flip"><span>◆ Leader in Me</span><span class="arrow">Pick a family →</span></div>
+    </div></div>
+  </div>
+
+</div>
+</body>
+</html>
